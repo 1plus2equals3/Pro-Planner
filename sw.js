@@ -1,10 +1,10 @@
-const CACHE_NAME = 'pro-planner-v16';
+const CACHE_NAME = 'pro-planner-v17';
 const ASSETS = [
   './',
   './index.html',
   './index.html?app=new',
-  './style.css?v=16',
-  './app.js?v=16',
+  './style.css?v=17',
+  './app.js?v=17',
   './manifest.json',
   './icon.png',
   './icon-192.png',

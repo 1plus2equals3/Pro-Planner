@@ -481,6 +481,8 @@ function renderApp(fromSync = false) {
     document.querySelectorAll('.bottom-goals .card').forEach(card => {
         init3DTilt(card);
     });
+    const examModal = document.getElementById('examModal');
+    if (examModal?.classList.contains('show')) renderExams();
     appHasRendered = true;
 }
 
