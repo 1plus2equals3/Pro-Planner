@@ -40,6 +40,39 @@ function escapeHTML(value) {
     }[char]));
 }
 
+const UI_ICONS = {
+    repeat: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>',
+    clock: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+    clockBtn: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+    plus: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>',
+    x: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>',
+    xSm: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>',
+    chevronDown: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>',
+    subtask: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"></polyline><path d="M4 4v7a4 4 0 0 0 4 4h12"></path></svg>',
+    trash: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>',
+    note: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path></svg>',
+    lock: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>',
+    unlock: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>',
+    trophy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>',
+    trophyLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>',
+    targetLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>',
+    folder: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>',
+    alertCircle: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>'
+};
+
+function stripHabitPrefix(text) {
+    return String(text ?? '').replace(/^🔄\s*/, '');
+}
+
+function formatDayHeading(dateStr) {
+    const d = parseLocalDate(dateStr);
+    if (Number.isNaN(d.getTime())) return { main: dateStr, weekday: '' };
+    return {
+        weekday: d.toLocaleDateString('en-US', { weekday: 'long' }),
+        main: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    };
+}
+
 function runConfetti(options) {
     if (typeof confetti === 'function') confetti(options);
 }
@@ -265,27 +298,27 @@ if (auth) auth.onAuthStateChanged(async (user) => {
     if (user) {
         currentUser = user;
         if(btn) {
-            btn.innerHTML = '🔓 LOGOUT';
+            btn.innerHTML = `${UI_ICONS.unlock}<span>Logout</span>`;
             btn.style.background = 'var(--done-green)';
-            btn.style.color = '#000';
+            btn.style.color = '#09090b';
             btn.style.borderColor = 'transparent';
         }
         if(status) {
-            status.innerText = `Synced as: ${user.email}`;
+            status.innerText = `Synced as ${user.email}`;
             status.style.color = 'var(--done-green)';
         }
         await loadDataFromFirebase();
     } else {
         currentUser = null;
         if(btn) {
-            btn.innerHTML = '🔒 LOGIN WITH GOOGLE';
-            btn.style.background = 'rgba(255,255,255,0.1)';
-            btn.style.color = '#fff';
-            btn.style.borderColor = 'rgba(255,255,255,0.2)';
+            btn.innerHTML = `${UI_ICONS.lock}<span>Login with Google</span>`;
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
         }
         if(status) {
             status.innerText = 'Sync is paused.';
-            status.style.color = 'inherit';
+            status.style.color = '';
         }
     }
 });
@@ -424,15 +457,15 @@ function hydratePlannerState() {
 }
 
 const motivationalQuotes = [
-    "DISCIPLINE EQUALS FREEDOM",
-    "DO SOMETHING TODAY THAT YOUR FUTURE SELF WILL THANK YOU FOR",
-    "THE SECRET OF GETTING AHEAD IS GETTING STARTED",
-    "IT ALWAYS SEEMS IMPOSSIBLE UNTIL IT'S DONE",
-    "DON'T STOP WHEN YOU'RE TIRED. STOP WHEN YOU'RE DONE",
-    "FOCUS ON BEING PRODUCTIVE INSTEAD OF BUSY",
-    "SMALL DAILY IMPROVEMENTS ARE THE KEY TO STAGGERING LONG-TERM RESULTS",
-    "YOUR ONLY LIMIT IS YOU",
-    "MAKE TODAY YOUR MASTERPIECE"
+    "Discipline equals freedom.",
+    "Do something today that your future self will thank you for.",
+    "The secret of getting ahead is getting started.",
+    "It always seems impossible until it's done.",
+    "Don't stop when you're tired. Stop when you're done.",
+    "Focus on being productive instead of busy.",
+    "Small daily improvements are the key to staggering long-term results.",
+    "Your only limit is you.",
+    "Make today your masterpiece."
 ];
 
 let appHasRendered = false;
@@ -508,18 +541,6 @@ function init3DTilt(card) {
         const y = e.clientY - rect.top;
         card.style.setProperty('--mouse-x', `${x}px`);
         card.style.setProperty('--mouse-y', `${y}px`);
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -5;
-        const rotateY = ((x - centerX) / centerX) * 5;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
-        card.style.boxShadow = `0 25px 50px rgba(0,0,0,0.8), 0 0 40px var(--primary)`;
-        card.style.borderColor = `var(--primary)`;
-    });
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = ``;
-        card.style.boxShadow = ``;
-        card.style.borderColor = ``;
     });
 }
 
@@ -544,9 +565,9 @@ function checkUpcomingExamNotification() {
     if (upcomingExams.length > 0) {
         const closest = upcomingExams[0];
         let msg = "";
-        if (closest.diffDays === 0) msg = `${closest.name} IS TODAY! BEST OF LUCK! 🔥`;
-        else if (closest.diffDays === 1) msg = `ONLY 1 DAY LEFT FOR ${closest.name}! BUCKLE UP! 🚀`;
-        else msg = `${closest.diffDays} DAYS LEFT FOR ${closest.name}! KEEP HUSTLING! 📚`;
+        if (closest.diffDays === 0) msg = `${closest.name} is today. You've got this.`;
+        else if (closest.diffDays === 1) msg = `Only 1 day left for ${closest.name}. Stay locked in.`;
+        else msg = `${closest.diffDays} days left for ${closest.name}. Keep building momentum.`;
 
         // Exam reminders are intentionally visual-only; do not play any sound.
         showExamReminderModal(closest, msg);
@@ -562,11 +583,12 @@ function showExamReminderModal(exam, message) {
         modal.className = 'modal-overlay custom-exam-overlay';
         modal.innerHTML = `
             <div class="modal-card exam-reminder-card">
-                <h2>🎯 EXAM REMINDER</h2>
-                <div class="exam-reminder-badge">CLOSEST UPCOMING EXAM</div>
+                <div class="reminder-icon-ring">${UI_ICONS.targetLg}</div>
+                <h2>Exam Reminder</h2>
+                <div class="exam-reminder-badge">Closest upcoming exam</div>
                 <p id="examReminderName" class="exam-reminder-name"></p>
                 <p id="examReminderMessage" class="exam-reminder-message"></p>
-                <button class="action-btn accent" style="width: 100%; padding: 14px; font-size: 0.9rem;" onclick="closeModal('examReminderModal')">GOT IT — BACK TO WORK 🔥</button>
+                <button class="add-btn modal-footer-btn" onclick="closeModal('examReminderModal')">Got it — back to work</button>
             </div>
         `;
         document.body.appendChild(modal);
@@ -578,11 +600,11 @@ function showExamReminderModal(exam, message) {
 
 let draggedNav = null;
 function handleNavDragStart(e) { draggedNav = this; e.dataTransfer.effectAllowed = 'move'; this.style.opacity = '0.5'; }
-function handleNavDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; this.style.boxShadow = '0 0 15px var(--primary)'; return false; }
-function handleNavDragLeave(e) { this.style.boxShadow = ''; }
-function handleNavDragEnd(e) { this.style.opacity = '1'; document.querySelectorAll('.draggable-nav').forEach(el => el.style.boxShadow = ''); }
+function handleNavDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; this.classList.add('nav-drag-over'); return false; }
+function handleNavDragLeave(e) { this.classList.remove('nav-drag-over'); }
+function handleNavDragEnd(e) { this.style.opacity = '1'; document.querySelectorAll('.draggable-nav').forEach(el => el.classList.remove('nav-drag-over')); }
 function handleNavDrop(e) {
-    e.stopPropagation(); this.style.boxShadow = '';
+    e.stopPropagation(); this.classList.remove('nav-drag-over');
     if (draggedNav !== this) {
         const container = document.getElementById('navControlsRow');
         const allItems = [...container.querySelectorAll('.draggable-nav')];
@@ -604,6 +626,11 @@ function initNavDragDrop() {
             const el = document.getElementById(id);
             if (el) container.appendChild(el);
         });
+        const themeBtn = document.getElementById('nav-theme');
+        const settingsBtn = document.getElementById('nav-settings');
+        if (themeBtn && !savedOrder.includes('nav-theme') && settingsBtn) {
+            settingsBtn.before(themeBtn);
+        }
         const importFile = document.getElementById('importFile');
         if (importFile) container.appendChild(importFile);
     }
@@ -624,7 +651,7 @@ function toggleDropdown(event) {
 }
 
 window.onclick = function(event) {
-    if (!event.target.matches('.dropdown-btn')) {
+    if (!event.target.closest('.dropdown-btn')) {
         var dropdowns = document.getElementsByClassName("dropdown-menu");
         for (var i = 0; i < dropdowns.length; i++) {
             if (dropdowns[i].classList.contains('show')) dropdowns[i].classList.remove('show');
@@ -750,7 +777,32 @@ function toggleSettingsCheck(inputId) {
     if(input.onchange) input.onchange(); 
 }
 
+function applyColorMode(mode) {
+    const resolved = mode === 'light' ? 'light' : 'dark';
+    const isLight = resolved === 'light';
+    if (isLight) document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+
+    const btn = document.getElementById('nav-theme');
+    if (btn) {
+        const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-pressed', String(isLight));
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f4f5f7' : '#0c0d11');
+}
+
+function toggleColorMode() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const next = isLight ? 'dark' : 'light';
+    try { localStorage.setItem('vibeColorMode', next); } catch (e) {}
+    applyColorMode(next);
+}
+
 function applySettings() {
+    applyColorMode(localStorage.getItem('vibeColorMode') || 'dark');
     document.documentElement.style.setProperty('--primary', settings.theme);
     document.documentElement.style.setProperty('--bg-dim', `rgba(0,0,0,${settings.dim})`);
     
@@ -766,18 +818,22 @@ function applySettings() {
     document.getElementById('notifToggle').checked = settings.notificationsEnabled;
     document.getElementById('notifToggleCheck').classList.toggle('checked', settings.notificationsEnabled);
 
-    document.getElementById('workMsgInput').value = settings.workMsg || "TIME FOR A BREAK! ☕";
-    document.getElementById('breakMsgInput').value = settings.breakMsg || "BACK TO WORK! 🚀";
+    document.getElementById('workMsgInput').value = settings.workMsg || "Time for a break!";
+    document.getElementById('breakMsgInput').value = settings.breakMsg || "Back to work!";
     
     let hInput = document.getElementById('hundredMsgInput');
     if(hInput) hInput.value = settings.hundredPercentMsg;
     
+    const themeLower = String(settings.theme || '').toLowerCase();
     document.querySelectorAll('.color-swatch').forEach(s => {
-        s.classList.toggle('active', s.style.backgroundColor === settings.theme || s.style.background === settings.theme);
+        const swatchHex = String(s.dataset.color || '').toLowerCase();
+        s.classList.toggle('active', swatchHex === themeLower || s.style.backgroundColor === settings.theme || s.style.background === settings.theme);
     });
+    const customPicker = document.getElementById('customColorPicker');
+    if (customPicker && /^#[0-9a-f]{6}$/i.test(themeLower)) customPicker.value = themeLower;
 
-    document.getElementById('btnWork').innerText = `WORK (${settings.workTime || 25}m)`;
-    document.getElementById('btnBreak').innerText = `BREAK (${settings.breakTime || 5}m)`;
+    document.getElementById('btnWork').innerText = `Work (${settings.workTime || 25}m)`;
+    document.getElementById('btnBreak').innerText = `Break (${settings.breakTime || 5}m)`;
     
     if (!isRunning) setTimerMode(currentMode);
 }
@@ -813,54 +869,19 @@ function saveSettings() {
     localStorage.setItem('vibeSettings', JSON.stringify(settings));
     scheduleSyncToFirebase();
 
-    document.getElementById('btnWork').innerText = `WORK (${settings.workTime}m)`;
-    document.getElementById('btnBreak').innerText = `BREAK (${settings.breakTime}m)`;
+    document.getElementById('btnWork').innerText = `Work (${settings.workTime}m)`;
+    document.getElementById('btnBreak').innerText = `Break (${settings.breakTime}m)`;
     if(!isRunning) setTimerMode(currentMode);
 }
 
 let bgInterval;
 function initBackground() {
-    const bgContainer = document.getElementById('bgContainer');
-    bgContainer.innerHTML = ''; clearInterval(bgInterval);
-    
-    const hour = new Date().getHours();
-    let gradients = [];
-
-    if (hour >= 6 && hour < 12) {
-        gradients = [
-            'linear-gradient(135deg, #1a0b2e, #4b1d52)', 
-            'linear-gradient(135deg, #2b0f4c, #60214f)',
-            'linear-gradient(135deg, #1f0b38, #59233f)'
-        ];
-    } else if (hour >= 12 && hour < 18) {
-        gradients = [
-            'linear-gradient(135deg, #0f2027, #203a43, #2c5364)', 
-            'linear-gradient(135deg, #141e30, #243b55)',
-            'linear-gradient(135deg, #0d1b2a, #1b263b)'
-        ];
-    } else {
-        gradients = [
-            'linear-gradient(135deg, #050505, #12001c, #0a001a)', 
-            'linear-gradient(135deg, #000000, #0f0c29, #302b63)',
-            'linear-gradient(135deg, #050505, #1a001a)'
-        ];
+    if (bgInterval) {
+        clearInterval(bgInterval);
+        bgInterval = null;
     }
-
-    gradients.forEach((grad, i) => {
-        const div = document.createElement('div');
-        div.className = `bg-slide ${i === 0 ? 'bg-active' : ''}`;
-        div.style.background = grad; bgContainer.appendChild(div);
-    });
-    
-    let currentIdx = 0;
-    bgInterval = setInterval(() => {
-        const slides = document.querySelectorAll('.bg-slide');
-        if (slides.length > 1) {
-            slides[currentIdx].classList.remove('bg-active');
-            currentIdx = (currentIdx + 1) % slides.length;
-            slides[currentIdx].classList.add('bg-active');
-        }
-    }, 20000); 
+    const bgContainer = document.getElementById('bgContainer');
+    if (bgContainer) bgContainer.innerHTML = '';
 }
 
 let timerInterval; let timeLeft = 25 * 60; let isRunning = false; let currentMode = 'work';
@@ -885,17 +906,17 @@ function setTimerMode(mode) {
 function toggleTimer() {
     const btn = document.getElementById('btnTimerStart');
     if (isRunning) {
-        clearInterval(timerInterval); isRunning = false; btn.innerText = "START"; updateTimerDisplay();
+        clearInterval(timerInterval); isRunning = false; btn.innerText = "Start"; updateTimerDisplay();
     } else {
-        isRunning = true; btn.innerText = "PAUSE";
+        isRunning = true; btn.innerText = "Pause";
         timerInterval = setInterval(() => {
             timeLeft--; updateTimerDisplay();
             if (timeLeft <= 0) {
-                clearInterval(timerInterval); isRunning = false; btn.innerText = "START";
+                clearInterval(timerInterval); isRunning = false; btn.innerText = "Start";
                 runConfetti({ particleCount: 150, spread: 80 }); playAlarm();
                 let msg = currentMode === 'work' ? settings.workMsg : settings.breakMsg;
                 if (currentMode === 'work') logFocusSession(settings.workTime || 25);
-                showNotification("TIMER FINISHED", msg);
+                showNotification("Timer finished", msg);
                 setTimerMode(currentMode === 'work' ? 'break' : 'work');
             }
         }, 1000);
@@ -1008,18 +1029,22 @@ function renderHabitBlueprint() {
     const container = document.getElementById('habitList');
     if (!container) return;
     if(habitBlueprint.length === 0) { 
-        container.innerHTML = `<p style="text-align:center; opacity:0.5; font-size:0.8rem;">NO HABITS SET</p>`; 
+        container.innerHTML = `<p class="empty-state">No habits set yet.</p>`; 
         return; 
     }
     container.innerHTML = habitBlueprint.filter(habit => Number.isFinite(Number(habit.id))).map(habit => {
         const habitId = Number(habit.id);
+        const habitLabel = stripHabitPrefix(habit.text);
         const habitTime = habit.startTime
-            ? `${formatTime12h(habit.startTime)}${habit.endTime ? ` - ${formatTime12h(habit.endTime)}` : ''}`
+            ? `${formatTime12h(habit.startTime)}${habit.endTime ? ` – ${formatTime12h(habit.endTime)}` : ''}`
             : '';
         return `
-        <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--primary); box-shadow: 0 0 10px rgba(0,0,0,0.5);">
-            <div style="font-weight: 900; font-size: 0.9rem;">${escapeHTML(habit.text)}${habitTime ? `<div style="font-size:0.62rem; opacity:0.65; margin-top:4px;">🕒 ${escapeHTML(habitTime)}</div>` : ''}</div>
-            <button class="task-del" onclick="removeHabit(${habitId})">×</button>
+        <div class="entity-row">
+            <div>
+                <div class="entity-title"><span class="habit-inline-icon">${UI_ICONS.repeat}</span><span>${escapeHTML(habitLabel)}</span></div>
+                ${habitTime ? `<div class="entity-sub">${UI_ICONS.clock}<span>${escapeHTML(habitTime)}</span></div>` : ''}
+            </div>
+            <button class="task-del" onclick="removeHabit(${habitId})" aria-label="Remove habit">${UI_ICONS.x}</button>
         </div>
     `;
     }).join('');
@@ -1070,6 +1095,18 @@ function sortTasks(date) {
     }
 }
 
+function centerCardInstantly(card) {
+    const container = document.getElementById('daily-container');
+    if (!container || !card) return;
+    const prevBehavior = container.style.scrollBehavior;
+    container.style.scrollBehavior = 'auto';
+    const cardRect = card.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    const targetLeft = container.scrollLeft + (cardRect.left - containerRect.left) - (container.clientWidth - cardRect.width) / 2;
+    container.scrollLeft = Math.max(0, targetLeft);
+    container.style.scrollBehavior = prevBehavior;
+}
+
 function scrollToToday(instant = false) {
     const todayStr = dateKeyFromLocal(new Date());
     if (!dailyData[todayStr]) { 
@@ -1077,7 +1114,9 @@ function scrollToToday(instant = false) {
         createDay(instant); 
     } else {
         const card = document.getElementById(`card-${todayStr}`);
-        if (card) card.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+        if (!card) return;
+        if (instant) centerCardInstantly(card);
+        else card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
 }
 
@@ -1088,10 +1127,13 @@ function createDay(instant = false) {
     addRecurringTasksForDate(date);
     save(); const container = document.getElementById('daily-container');
     container.innerHTML = ''; Object.keys(dailyData).sort().forEach(d => renderDailyCard(d));
-    setTimeout(() => { 
-        const card = document.getElementById(`card-${date}`);
-        if(card) card.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); 
-    }, 100);
+    const card = document.getElementById(`card-${date}`);
+    if (!card) return;
+    if (instant) {
+        centerCardInstantly(card);
+    } else {
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }), 100);
+    }
 }
 
 function createMonth() {
@@ -1153,8 +1195,9 @@ function deleteSelectedMonth() {
 function createTaskElement(date, task, idx) {
     const todayStr = dateKeyFromLocal(new Date());
     const li = document.createElement('li'); 
-    
-    if (task.rolledOver || (date < todayStr && !task.done)) li.classList.add('missed-task');
+    const isMissed = task.rolledOver || (date < todayStr && !task.done);
+    const isHabit = String(task.text || '').startsWith('🔄 ');
+    if (isMissed) li.classList.add('missed-task');
     
     li.draggable = true; li.dataset.index = idx; li.dataset.date = date;
     li.addEventListener('dragstart', handleDragStartDay); li.addEventListener('dragover', handleDragOverDay);
@@ -1162,23 +1205,22 @@ function createTaskElement(date, task, idx) {
     
     let subtasksHTML = '';
     let hasSubtasks = task.subtasks && task.subtasks.length > 0;
-    let toggleBtnHTML = hasSubtasks ? `<button class="collapse-subtask-btn" onclick="toggleSubtaskList('${date}', ${idx})" title="Toggle Subtasks">${task.stCollapsed ? '▶' : '▼'}</button>` : '';
+    let toggleBtnHTML = hasSubtasks
+        ? `<button class="collapse-subtask-btn ${task.stCollapsed ? 'is-collapsed' : ''}" onclick="toggleSubtaskList('${date}', ${idx})" title="Toggle subtasks" aria-label="Toggle subtasks">${UI_ICONS.chevronDown}</button>`
+        : '';
     
     if(hasSubtasks) {
         subtasksHTML = `<ul class="subtask-list" style="display: ${task.stCollapsed ? 'none' : 'block'};">`;
         task.subtasks.forEach((st, sIdx) => {
-            let stClass = "";
-            if (st.done) stClass = "done";
+            let stClass = st.done ? "done" : "";
             let liClass = "subtask-item";
             if (date < todayStr && !st.done) liClass += " missed-task";
 
             subtasksHTML += `
                 <li class="${liClass}">
-                    <div class="custom-checkbox ${st.done ? 'checked' : ''}" style="width: 14px; height: 14px; border-width: 1px;" onclick="handleSubtaskCheck('${date}', ${idx}, ${sIdx})"></div>
-                    <span class="subtask-text ${stClass}" contenteditable="${date >= todayStr}" onblur="editSubtask('${date}', ${idx}, ${sIdx}, this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">
-                        ${escapeHTML(st.text)}
-                    </span>
-                    <button class="task-del" style="font-size: 0.9rem;" onclick="removeSubtask('${date}', ${idx}, ${sIdx})">×</button>
+                    <div class="custom-checkbox subtask-checkbox ${st.done ? 'checked' : ''}" onclick="handleSubtaskCheck('${date}', ${idx}, ${sIdx})"></div>
+                    <span class="subtask-text ${stClass}" contenteditable="${date >= todayStr}" onblur="editSubtask('${date}', ${idx}, ${sIdx}, this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${escapeHTML(st.text)}</span>
+                    <button class="task-del" onclick="removeSubtask('${date}', ${idx}, ${sIdx})" aria-label="Delete subtask">${UI_ICONS.xSm}</button>
                 </li>
             `;
         });
@@ -1187,48 +1229,69 @@ function createTaskElement(date, task, idx) {
 
     let duration = getDuration(task.startTime, task.endTime);
     let timeStr = task.startTime ? formatTime12h(task.startTime) : 'Set task time';
-    if (task.startTime && task.endTime) timeStr += ` - ${formatTime12h(task.endTime)}`;
-    let tooltipText = duration ? `${timeStr} (Duration: ${duration})` : timeStr;
-    let timeBadgeHTML = `
-        <div class="task-time-wrap">
-            <button class="task-clock-icon ${task.startTime ? 'has-time' : ''}" type="button" title="${escapeHTML(tooltipText)}" onclick="toggleTimeEditor(event, '${date}', ${idx})" aria-label="Edit task time">
-                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            </button>
-            <div class="task-time-editor" id="time-edit-${date}-${idx}" onclick="event.stopPropagation()">
-                <label>START<input type="time" id="edit-st-time-${date}-${idx}" value="${escapeHTML(task.startTime || '')}"></label>
-                <label>END<input type="time" id="edit-en-time-${date}-${idx}" value="${escapeHTML(task.endTime || '')}"></label>
-                <div class="task-time-editor-actions">
-                    <button onclick="saveTaskTime('${date}', ${idx})">SAVE</button>
-                    <button onclick="clearTaskTime('${date}', ${idx})">CLEAR</button>
-                </div>
+    if (task.startTime && task.endTime) timeStr += ` – ${formatTime12h(task.endTime)}`;
+    let tooltipText = duration ? `${timeStr} (${duration})` : timeStr;
+    const editorHTML = `
+        <div class="task-time-editor" id="time-edit-${date}-${idx}" onclick="event.stopPropagation()">
+            <label>Start<input type="time" id="edit-st-time-${date}-${idx}" value="${escapeHTML(task.startTime || '')}"></label>
+            <label>End<input type="time" id="edit-en-time-${date}-${idx}" value="${escapeHTML(task.endTime || '')}"></label>
+            <div class="task-time-editor-actions">
+                <button onclick="saveTaskTime('${date}', ${idx})">Save</button>
+                <button onclick="clearTaskTime('${date}', ${idx})">Clear</button>
             </div>
         </div>
     `;
+    const timePillHTML = task.startTime ? `
+        <div class="task-time-wrap">
+            <button class="task-clock-icon has-time" type="button" title="${escapeHTML(tooltipText)}" onclick="toggleTimeEditor(event, '${date}', ${idx})" aria-label="Edit task time">
+                ${UI_ICONS.clock}<span>${escapeHTML(timeStr)}</span>
+            </button>
+            ${editorHTML}
+        </div>
+    ` : '';
+    const timeActionHTML = !task.startTime ? `
+        <div class="task-time-wrap">
+            <button class="task-clock-icon task-clock-trigger" type="button" title="Set task time" onclick="toggleTimeEditor(event, '${date}', ${idx})" aria-label="Set task time">
+                ${UI_ICONS.clockBtn}
+            </button>
+            ${editorHTML}
+        </div>
+    ` : '';
 
     li.style.flexDirection = 'column'; li.style.alignItems = 'stretch';
-    const isMissed = task.rolledOver || (date < todayStr && !task.done);
-    const displayText = isMissed ? 'MISSED: ' + task.text : task.text;
+    const displayText = stripHabitPrefix(task.text);
     const missedActionsHTML = isMissed ? `
-        <div class="missed-status-tag">${task.rolledFrom ? `ROLLED FROM ${escapeHTML(task.rolledFrom)}` : 'MISSED TASK'}</div>
+        <div class="missed-status-tag">${UI_ICONS.alertCircle}<span>${task.rolledFrom ? `Rolled from ${escapeHTML(task.rolledFrom)}` : 'Missed'}</span></div>
+    ` : '';
+    const metaRowHTML = (task.startTime || isMissed) ? `
+        <div class="task-meta-row">
+            ${timePillHTML}
+            ${missedActionsHTML}
+        </div>
     ` : '';
     
     li.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
-            <div class="prio-dot ${task.priority || 'prio-low'}" onclick="cyclePriority(this, '${date}', ${idx})" title="Click to change priority"></div>
-            <div class="custom-checkbox ${task.done ? 'checked' : ''}" onclick="handleCheck('${date}', ${idx}, this)"></div> 
-            ${toggleBtnHTML}
-            ${timeBadgeHTML}
-            <span class="task-text ${task.done ? 'done' : ''}" contenteditable="${date >= todayStr}" onblur="editTask('${date}', ${idx}, this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">
-                ${escapeHTML(displayText)}
-            </span>
-            <button class="add-subtask-btn" onclick="toggleSubtaskInput('${date}', ${idx})" title="Add Subtask">↳</button>
-            <button class="task-del" onclick="removeSpecificTask('${date}', ${idx}, this)">×</button>
+        <div class="task-row-main">
+            <div class="task-row-lead">
+                <div class="prio-dot ${task.priority || 'prio-low'}" onclick="cyclePriority(this, '${date}', ${idx})" title="Click to change priority"></div>
+                <div class="custom-checkbox ${task.done ? 'checked' : ''}" onclick="handleCheck('${date}', ${idx}, this)"></div>
+                ${toggleBtnHTML}
+            </div>
+            <div class="task-text-wrap">
+                ${isHabit ? `<span class="habit-inline-icon" title="Daily habit">${UI_ICONS.repeat}</span>` : ''}
+                <span class="task-text ${task.done ? 'done' : ''}" contenteditable="${date >= todayStr}" onblur="editTask('${date}', ${idx}, this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${escapeHTML(displayText)}</span>
+            </div>
+            <div class="task-row-actions">
+                ${timeActionHTML}
+                <button class="add-subtask-btn" onclick="toggleSubtaskInput('${date}', ${idx})" title="Add subtask" aria-label="Add subtask">${UI_ICONS.subtask}</button>
+                <button class="task-del" onclick="removeSpecificTask('${date}', ${idx}, this)" title="Delete task" aria-label="Delete task">${UI_ICONS.x}</button>
+            </div>
         </div>
-        ${missedActionsHTML}
+        ${metaRowHTML}
         ${subtasksHTML}
         <div class="subtask-input-container" id="st-in-cont-${date}-${idx}">
-            <input type="text" class="subtask-input" id="st-in-${date}-${idx}" placeholder="NEW SUBTASK..." onkeydown="if(event.key==='Enter') addSubtask('${date}', ${idx})">
-            <button class="add-btn" style="padding: 4px 10px; font-size: 0.65rem;" onclick="addSubtask('${date}', ${idx})">+</button>
+            <input type="text" class="subtask-input" id="st-in-${date}-${idx}" placeholder="Add a subtask..." onkeydown="if(event.key==='Enter') addSubtask('${date}', ${idx})">
+            <button class="add-btn subtask-add-confirm" onclick="addSubtask('${date}', ${idx})">Add</button>
         </div>
     `;
     return li;
@@ -1255,31 +1318,35 @@ function renderDailyCard(date) {
     const todayStr = dateKeyFromLocal(new Date()); const isToday = date === todayStr;
     const card = document.createElement('div'); card.className = `card ${isToday ? 'today-card' : ''}`; card.id = `card-${date}`;
     const dayNoteClass = dailyNotes[date] ? 'has-note' : '';
+    const heading = formatDayHeading(date);
     card.innerHTML = `
         <div class="card-header">
-            <h3>${parseLocalDate(date).toDateString().toUpperCase()}</h3>
-            <span id="perc-${date}" style="font-size:0.85rem; opacity:0.9; font-weight:900; color:var(--primary); text-shadow: 0 0 10px var(--primary);">0%</span>
+            <div class="day-title-group">
+                <h3>${escapeHTML(heading.main)}${heading.weekday ? ` <span class="day-weekday">${escapeHTML(heading.weekday)}</span>` : ''}</h3>
+                ${isToday ? '<span class="today-badge">Today</span>' : ''}
+            </div>
+            <span id="perc-${date}" class="day-perc">0%</span>
         </div>
         <div class="progress-container"><div class="progress-fill" id="prog-${date}"></div></div>
         
         <div class="input-group">
-            <input type="text" id="in-${date}" placeholder="TASK..." onkeydown="if(event.key==='Enter') addTask('${date}')">
-            <button class="icon-btn" onclick="document.getElementById('time-row-${date}').classList.toggle('show')" title="Set Time Block">
-                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <input type="text" id="in-${date}" placeholder="Add a task..." onkeydown="if(event.key==='Enter') addTask('${date}')">
+            <button class="icon-btn" onclick="document.getElementById('time-row-${date}').classList.toggle('show')" title="Set time block" aria-label="Set time block">
+                ${UI_ICONS.clockBtn}
             </button>
-            <select id="prio-${date}"><option value="prio-high" selected>HIGH</option><option value="prio-med">MED</option><option value="prio-low">LOW</option></select>
-            <button class="add-btn" onclick="addTask('${date}')">+</button>
+            <select id="prio-${date}" aria-label="Priority"><option value="prio-high" selected>High</option><option value="prio-med">Med</option><option value="prio-low">Low</option></select>
+            <button class="add-btn icon-add-btn" onclick="addTask('${date}')" aria-label="Add task">${UI_ICONS.plus}</button>
         </div>
         <div class="time-picker-row" id="time-row-${date}">
-            <input type="time" id="st-time-${date}">
-            <span style="font-size: 0.7rem; opacity: 0.5; font-weight: 900;">TO</span>
-            <input type="time" id="en-time-${date}">
+            <input type="time" id="st-time-${date}" aria-label="Start time">
+            <span class="time-sep">to</span>
+            <input type="time" id="en-time-${date}" aria-label="End time">
         </div>
 
-        <ul id="list-${date}" ondragover="handleDragOverUl(event)" ondrop="handleDropUl(event, '${date}')" style="min-height: 50px; padding-bottom: 20px;"></ul>
+        <ul id="list-${date}" ondragover="handleDragOverUl(event)" ondrop="handleDropUl(event, '${date}')" style="min-height: 50px; padding-bottom: 12px;"></ul>
         <div class="day-card-footer">
-            <button class="remove-day-btn" onclick="removeDay('${date}')">REMOVE DAY</button>
-            <button class="day-note-btn ${dayNoteClass}" onclick="openDayNote('${date}')" title="Day Notes">NOTE</button>
+            <button class="remove-day-btn" onclick="removeDay('${date}')">${UI_ICONS.trash}<span>Remove day</span></button>
+            <button class="day-note-btn ${dayNoteClass}" onclick="openDayNote('${date}')" title="Day notes">${UI_ICONS.note}<span>Note</span></button>
         </div>
     `;
     document.getElementById('daily-container').appendChild(card); init3DTilt(card);
@@ -1314,12 +1381,12 @@ function addTask(date) {
 
 let dragSourceDay = null;
 function handleDragStartDay(e) { dragSourceDay = this; e.dataTransfer.effectAllowed = 'move'; this.style.opacity = '0.4'; }
-function handleDragOverDay(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; this.style.borderTop = '2px solid var(--primary)'; return false; }
-function handleDragLeaveDay(e) { this.style.borderTop = ''; }
-function handleDragEndDay(e) { this.style.opacity = '1'; document.querySelectorAll('li').forEach(li => li.style.borderTop = ''); }
+function handleDragOverDay(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; this.classList.add('drag-over-task'); return false; }
+function handleDragLeaveDay(e) { this.classList.remove('drag-over-task'); }
+function handleDragEndDay(e) { this.style.opacity = '1'; document.querySelectorAll('li').forEach(li => li.classList.remove('drag-over-task')); }
 
 function handleDropDay(e) {
-    e.stopPropagation(); this.style.borderTop = '';
+    e.stopPropagation(); this.classList.remove('drag-over-task');
     if (dragSourceDay && dragSourceDay !== this) {
         const targetDate = this.dataset.date;
         const sourceDate = dragSourceDay.dataset.date;
@@ -1482,9 +1549,10 @@ document.addEventListener('scroll', (event) => {
 
 
 function editTask(date, idx, element) {
-    let newText = toTitleCase(element.innerText.replace(/^❌\s*Missed:\s*/i, '').replace(/^MISSED:\s*/i, '').trim());
-    if (newText === "") { element.innerText = dailyData[date][idx].text; return; }
-    dailyData[date][idx].text = newText;
+    const wasHabit = String(dailyData[date][idx].text || '').startsWith('🔄 ');
+    let newText = toTitleCase(element.innerText.replace(/^❌\s*Missed:\s*/i, '').replace(/^MISSED:\s*/i, '').replace(/^🔄\s*/, '').trim());
+    if (newText === "") { element.innerText = stripHabitPrefix(dailyData[date][idx].text); return; }
+    dailyData[date][idx].text = wasHabit ? `🔄 ${newText}` : newText;
     normalizeDuplicateTasks(date);
     save(); 
     rerenderDay(date);
@@ -1506,9 +1574,10 @@ function showCelebrationModal() {
         modal.className = 'modal-overlay custom-celeb-overlay';
         modal.innerHTML = `
             <div class="modal-card celeb-card">
-                <h2>🏆 BEAST MODE ACTIVATED</h2>
-                <p id="celebMsgText" style="text-align:center; font-size: 0.85rem; line-height: 1.6; color: rgba(255,255,255,0.8); margin-bottom: 25px; font-weight: 800; letter-spacing: 1px; white-space: pre-wrap;"></p>
-                <button class="action-btn accent" style="width: 100%; padding: 14px; font-size: 0.9rem;" onclick="closeModal('celebModal')">STAY HARD 🔥</button>
+                <div class="celeb-icon-ring">${UI_ICONS.trophyLg}</div>
+                <h2>All tasks complete</h2>
+                <p id="celebMsgText" style="text-align:center; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary); margin: 4px 0 22px; font-weight: 400; white-space: pre-wrap;"></p>
+                <button class="add-btn modal-footer-btn" style="background: var(--done-green);" onclick="closeModal('celebModal')">Keep going</button>
             </div>
         `;
         document.body.appendChild(modal);
@@ -1536,7 +1605,7 @@ function handleCheck(date, idx, checkboxElement) {
             setTimeout(() => runConfetti({ particleCount: 50, spread: 70, origin: { x: 0.5, y: 0.5 }, zIndex: 9999 }), 400); 
             setTimeout(() => { showCelebrationModal(); }, 800);
         } else if (task.done) {
-            runConfetti({ particleCount: 40, origin: { y: 0.8 }, colors: [settings.theme, '#00ff88'] });
+            runConfetti({ particleCount: 40, origin: { y: 0.8 }, colors: [settings.theme, '#10b981'] });
         }
     }
 }
@@ -1576,7 +1645,7 @@ function renderGoal(type, text, done, idx) {
     li.innerHTML = `
         <div class="custom-checkbox ${done ? 'checked' : ''}" onclick="handleGoalCheck('${type}', ${idx}, this)"></div> 
         <span class="task-text ${done ? 'done' : ''}" contenteditable="true" onblur="editGoal('${type}', ${idx}, this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${escapeHTML(text)}</span>
-        <button class="task-del" onclick="removeGoal('${type}', ${idx}, this)">×</button>
+        <button class="task-del" onclick="removeGoal('${type}', ${idx}, this)" aria-label="Delete goal">${UI_ICONS.x}</button>
     `;
     document.getElementById(`list-${type}`).appendChild(li);
 }
@@ -1684,17 +1753,33 @@ function removeReport(id) {
 
 function renderReports() {
     const reportArea = document.getElementById('report-list');
-    if (reports.length === 0) { reportArea.innerHTML = `<p style="font-size:0.7rem; opacity:0.5; text-align:center; margin-top:30px;">NO ARCHIVES YET</p>`; return; }
+    if (reports.length === 0) {
+        reportArea.innerHTML = `
+            <div class="card-empty-state">
+                <div class="empty-icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="5" x="2" y="3" rx="1"></rect>
+                        <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path>
+                        <path d="M10 12h4"></path>
+                    </svg>
+                </div>
+                <div class="empty-title">No archives yet</div>
+                <div class="empty-hint">Generate a report for last month anytime</div>
+            </div>`;
+        return;
+    }
     reportArea.innerHTML = reports.filter(r => Number.isFinite(Number(r.id))).map(r => {
         const reportId = Number(r.id);
         return `
-        <div style="padding: 12px; border-left: 3px solid var(--primary); background: rgba(0,0,0,0.3); margin-bottom: 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(0,0,0,0.3)'" onclick="viewReport(${reportId})">
+        <div class="report-summary-row" onclick="viewReport(${reportId})">
             <div>
-                <div style="font-size: 0.8rem; color: var(--primary); font-weight:900;">${escapeHTML(r.month)}</div>
-                <div style="font-size: 0.9rem;">${escapeHTML(r.stats)}</div>
-                <div style="font-size: 0.65rem; opacity: 0.7;">${escapeHTML(r.details)}</div>
+                <div class="report-summary-month">${escapeHTML(toTitleCase(r.month))}</div>
+                <div class="report-summary-meta">
+                    <span class="report-summary-stat">${escapeHTML(toTitleCase(r.stats))}</span>
+                    <span class="report-summary-details">${escapeHTML(String(r.details || '').toLowerCase())}</span>
+                </div>
             </div>
-            <button class="task-del" onclick="event.stopPropagation(); removeReport(${reportId})">×</button>
+            <button class="task-del" onclick="event.stopPropagation(); removeReport(${reportId})" aria-label="Delete report">${UI_ICONS.x}</button>
         </div>
     `;
     }).join('');
@@ -1702,22 +1787,22 @@ function renderReports() {
 
 function viewReport(id) {
     const r = reports.find(rep => Number(rep.id) === Number(id)); if (!r) return;
-    document.getElementById('reportModalTitle').innerText = `📊 ${r.month} REPORT`;
+    document.getElementById('reportModalTitle').innerText = `${toTitleCase(r.month)} Report`;
     
     const detailsParts = String(r.details || '0/0 ACTIONS').split('/');
     let avgTasks = r.advanced && r.advanced.avgTasksPerDay ? escapeHTML(r.advanced.avgTasksPerDay) : "-";
     let completedActions = detailsParts[0] || '0';
     let totalActions = detailsParts[1] ? detailsParts[1].split(' ')[0] : '0';
     let missedActions = parseInt(totalActions) - parseInt(completedActions);
-    const safeStats = escapeHTML(r.stats);
+    const safeStats = escapeHTML(String(r.stats || '').replace(/\s*DONE/i, ''));
     const safeCompletedActions = escapeHTML(completedActions);
     const safeMissedActions = escapeHTML(Number.isNaN(missedActions) ? 0 : missedActions);
     
-    let content = `<div style="display:flex; justify-content:space-between; background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:10px;">
-        <div style="text-align:center; flex:1; min-width:80px;"><div style="font-size:1.6rem; color:var(--primary); font-weight:900;">${safeStats}</div><div style="font-size:0.6rem; opacity:0.7;">EFFICIENCY</div></div>
-        <div style="text-align:center; flex:1; min-width:80px; border-left: 1px solid rgba(255,255,255,0.1);"><div style="font-size:1.6rem; color:var(--done-green); font-weight:900;">${safeCompletedActions}</div><div style="font-size:0.6rem; opacity:0.7;">ACTIONS DONE</div></div>
-        <div style="text-align:center; flex:1; min-width:80px; border-left: 1px solid rgba(255,255,255,0.1);"><div style="font-size:1.6rem; color:var(--missed); font-weight:900;">${safeMissedActions}</div><div style="font-size:0.6rem; opacity:0.7;">MISSED</div></div>
-        <div style="text-align:center; flex:1; min-width:80px; border-left: 1px solid rgba(255,255,255,0.1);"><div style="font-size:1.6rem; color:var(--med); font-weight:900;">${avgTasks}</div><div style="font-size:0.6rem; opacity:0.7;">AVG/DAY</div></div>
+    let content = `<div class="report-metrics-bar">
+        <div class="report-metric-box"><div class="report-metric-val" style="color:var(--primary);">${safeStats}</div><div class="report-metric-lbl">Efficiency</div></div>
+        <div class="report-metric-box"><div class="report-metric-val" style="color:var(--done-green);">${safeCompletedActions}</div><div class="report-metric-lbl">Actions done</div></div>
+        <div class="report-metric-box"><div class="report-metric-val" style="color:var(--high);">${safeMissedActions}</div><div class="report-metric-lbl">Missed</div></div>
+        <div class="report-metric-box"><div class="report-metric-val" style="color:var(--med);">${avgTasks}</div><div class="report-metric-lbl">Avg / day</div></div>
     </div>`;
 
     if (r.advanced) {
@@ -1727,14 +1812,14 @@ function viewReport(id) {
         const totalTasks = safeNumber(r.advanced.totalTasks);
         
         content += `
-        <div style="display:flex; gap: 10px; margin-bottom: 20px;">
-            <div style="flex:1; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
-                <div style="font-size:0.65rem; opacity:0.7; margin-bottom: 5px; letter-spacing: 1px;">MAIN TASKS</div>
-                <div style="font-size:1.2rem; font-weight:900; color:var(--primary);">${completedTasks} <span style="font-size:0.8rem; opacity:0.5;">/ ${totalTasks}</span></div>
+        <div class="report-split-row">
+            <div class="report-split-box">
+                <div class="report-split-lbl">Main tasks</div>
+                <div class="report-split-val" style="color:var(--primary);">${completedTasks} <span>/ ${totalTasks}</span></div>
             </div>
-            <div style="flex:1; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
-                <div style="font-size:0.65rem; opacity:0.7; margin-bottom: 5px; letter-spacing: 1px;">SUBTASKS CRUSHED</div>
-                <div style="font-size:1.2rem; font-weight:900; color:var(--done-green);">${cSub} <span style="font-size:0.8rem; opacity:0.5;">/ ${tSub}</span></div>
+            <div class="report-split-box">
+                <div class="report-split-lbl">Subtasks completed</div>
+                <div class="report-split-val" style="color:var(--done-green);">${cSub} <span>/ ${tSub}</span></div>
             </div>
         </div>`;
 
@@ -1747,53 +1832,53 @@ function viewReport(id) {
         const hPerc = p.high.tot ? Math.round((p.high.done/p.high.tot)*100) : 0;
         const mPerc = p.med.tot ? Math.round((p.med.done/p.med.tot)*100) : 0;
         const lPerc = p.low.tot ? Math.round((p.low.done/p.low.tot)*100) : 0;
-        content += `<h3 style="font-size:0.8rem; color:var(--primary); letter-spacing:2px; margin-bottom:10px;">MAIN TASK PRIORITY BREAKDOWN</h3>
-        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px;">
-            <div style="background:rgba(255,118,117,0.1); padding:10px; border-radius:8px; border:1px solid rgba(255,118,117,0.3); text-align:center;">
-                <div style="color:var(--high); font-weight:900; margin-bottom:5px;">HIGH</div><div style="font-size:0.9rem;">${p.high.done}/${p.high.tot} <span style="font-size:0.7rem; opacity:0.7;">(${hPerc}%)</span></div>
+        content += `<h3 class="report-section-label">Priority breakdown</h3>
+        <div class="report-prio-grid">
+            <div class="report-prio-box report-prio-high">
+                <strong>High</strong>${p.high.done}/${p.high.tot} <span>(${hPerc}%)</span>
             </div>
-            <div style="background:rgba(253,203,110,0.1); padding:10px; border-radius:8px; border:1px solid rgba(253,203,110,0.3); text-align:center;">
-                <div style="color:var(--med); font-weight:900; margin-bottom:5px;">MED</div><div style="font-size:0.9rem;">${p.med.done}/${p.med.tot} <span style="font-size:0.7rem; opacity:0.7;">(${mPerc}%)</span></div>
+            <div class="report-prio-box report-prio-med">
+                <strong>Med</strong>${p.med.done}/${p.med.tot} <span>(${mPerc}%)</span>
             </div>
-            <div style="background:rgba(85,239,196,0.1); padding:10px; border-radius:8px; border:1px solid rgba(85,239,196,0.3); text-align:center;">
-                <div style="color:var(--low); font-weight:900; margin-bottom:5px;">LOW</div><div style="font-size:0.9rem;">${p.low.done}/${p.low.tot} <span style="font-size:0.7rem; opacity:0.7;">(${lPerc}%)</span></div>
+            <div class="report-prio-box report-prio-low">
+                <strong>Low</strong>${p.low.done}/${p.low.tot} <span>(${lPerc}%)</span>
             </div>
         </div>`;
 
         if (Array.isArray(r.advanced.dailyPercents) && r.advanced.dailyPercents.length > 0) {
             let dp = r.advanced.dailyPercents.map(perc => Math.max(0, Math.min(100, safeNumber(perc))));
-            let svgW = 400, svgH = 100;
+            let svgW = 400, svgH = 110;
             let barTotalW = dp.length > 0 ? svgW / dp.length : 0;
-            let barW = barTotalW * 0.75; 
+            let barW = barTotalW * 0.68; 
             if(barW > 14) barW = 14; 
             
             let bars = "";
             dp.forEach((perc, i) => {
                 let barH = (perc / 100) * svgH;
-                if (barH < 2) barH = 2; 
+                if (barH < 2.5) barH = 2.5; 
                 let x = (i * barTotalW) + (barTotalW / 2) - (barW / 2);
                 let y = svgH - barH;
                 
-                bars += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" fill="var(--primary)" rx="3" style="cursor:pointer; transition: all 0.2s ease;" onmouseover="this.setAttribute('fill', 'var(--done-green)')" onmouseout="this.setAttribute('fill', 'var(--primary)')"><title>Day ${i+1}: ${perc}%</title></rect>`;
+                bars += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" fill="${perc === 0 ? 'rgba(255,255,255,0.08)' : 'var(--primary)'}" rx="4" style="cursor:pointer; transition: fill 0.18s ease;" onmouseover="this.setAttribute('fill', 'var(--done-green)')" onmouseout="this.setAttribute('fill', '${perc === 0 ? 'rgba(255,255,255,0.08)' : 'var(--primary)'}')"><title>Day ${i+1}: ${perc}%</title></rect>`;
             });
 
             let gridLines = "";
             [100, 75, 50, 25, 0].forEach(p => {
                 let yVal = svgH - (p / 100 * svgH);
-                gridLines += `<line x1="0" y1="${yVal}" x2="${svgW}" y2="${yVal}" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>`;
-                gridLines += `<text x="-10" y="${yVal + 3}" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="end" font-weight="900">${p}%</text>`;
+                gridLines += `<line x1="0" y1="${yVal}" x2="${svgW}" y2="${yVal}" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,4"/>`;
+                gridLines += `<text x="-10" y="${yVal + 3}" fill="rgba(244,244,245,0.44)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="end" font-weight="500">${p}%</text>`;
             });
 
-            content += `<h3 style="font-size:0.8rem; color:var(--primary); letter-spacing:2px; margin-bottom:15px; margin-top:10px;">📈 DAILY CONSISTENCY</h3>
-            <div style="background: rgba(0,0,0,0.3); padding: 20px 15px 15px 45px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 10px; width: 100%; box-sizing: border-box;">
-                <svg viewBox="-45 -10 455 120" style="width:100%; height:auto; overflow:visible; display:block;">
+            content += `<h3 class="report-section-label">Daily consistency</h3>
+            <div class="report-chart-card">
+                <svg viewBox="-42 -10 450 128" style="width:100%; height:auto; overflow:visible; display:block;">
                     ${gridLines}
                     ${bars}
                 </svg>
             </div>`;
         }
 
-    } else { content += `<div style="text-align:center; opacity:0.5; font-size: 0.8rem; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px;">Advanced stats are only available for months archived after adding the new update.</div>`; }
+    } else { content += `<div class="empty-state">Advanced stats are only available for months archived after this update.</div>`; }
     
     document.getElementById('reportModalContent').innerHTML = content; openModal('reportModal');
 }
@@ -1804,42 +1889,56 @@ function renderStats() {
     for(let i=6; i>=0; i--) {
         let d = new Date(); d.setDate(d.getDate() - i); let dStr = dateKeyFromLocal(d);
         let perc = getDailyScore(dStr) ?? 0;
-        chartData.push(perc); labels.push(parseLocalDate(dStr).toLocaleDateString('en-US', {weekday: 'short'}).toUpperCase());
+        const dayLabel = parseLocalDate(dStr).toLocaleDateString('en-US', {weekday: 'short'});
+        chartData.push(perc); labels.push(dayLabel);
         rowsHTML += `
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; margin-bottom: 12px;">
-                <span style="width: 60px;">${labels[6-i]}</span>
-                <div style="flex-grow:1; margin: 0 15px; background:rgba(255,255,255,0.1); border-radius:6px; height:12px; overflow:hidden; min-width: 150px;">
-                    <div style="width:${perc}%; background:${perc === 100 ? 'var(--done-green)' : 'var(--primary)'}; height:100%; box-shadow: 0 0 10px ${perc === 100 ? 'var(--done-green)' : 'var(--primary)'};"></div>
+            <div class="stats-bar-row">
+                <span class="stats-bar-day">${dayLabel}</span>
+                <div class="stats-bar-track">
+                    <div class="stats-bar-fill" style="width:${perc}%; background:${perc === 100 ? 'var(--done-green)' : 'var(--primary)'};"></div>
                 </div>
-                <span style="width: 45px; text-align:right;">${perc}%</span>
+                <span class="stats-bar-val">${perc}%</span>
             </div>
         `;
     }
     
-    let svgWidth = 400, xStep = svgWidth / 6, pathD = "", circles = "", xLabels = "";
+    let svgWidth = 400, chartTop = 20, chartBottom = 200, chartH = chartBottom - chartTop;
+    let xStep = svgWidth / 6, pathD = "", areaD = "", circles = "", xLabels = "";
     chartData.forEach((perc, index) => {
-        let x = index * xStep; let y = 200 - (perc / 100 * 180); 
+        let x = index * xStep;
+        let y = chartBottom - (perc / 100 * chartH);
         pathD += index === 0 ? `M ${x} ${y} ` : `L ${x} ${y} `;
-        circles += `<circle cx="${x}" cy="${y}" r="6" fill="var(--done-green)" stroke="#111" stroke-width="2" style="filter: drop-shadow(0 0 8px var(--done-green)); cursor: pointer; transition: all 0.3s;" onmouseover="this.setAttribute('r', '10'); this.style.filter='drop-shadow(0 0 15px var(--done-green))'" onmouseout="this.setAttribute('r', '6'); this.style.filter='drop-shadow(0 0 8px var(--done-green))'"/>`;
-        xLabels += `<text x="${x}" y="225" fill="rgba(255,255,255,0.8)" font-size="12" text-anchor="middle" font-weight="900">${labels[index]}</text>`;
+        areaD += index === 0 ? `M ${x} ${chartBottom} L ${x} ${y} ` : `L ${x} ${y} `;
+        circles += `<circle cx="${x}" cy="${y}" r="4.5" fill="#111114" stroke="${perc === 100 ? 'var(--done-green)' : 'var(--primary)'}" stroke-width="2.2" style="cursor:pointer; transition: r 0.16s ease;" onmouseover="this.setAttribute('r', '7')" onmouseout="this.setAttribute('r', '4.5')"><title>${labels[index]}: ${perc}%</title></circle>`;
+        xLabels += `<text x="${x}" y="226" fill="rgba(244,244,245,0.48)" font-size="11" font-family="Plus Jakarta Sans, sans-serif" text-anchor="middle" font-weight="500">${labels[index]}</text>`;
     });
+    areaD += `L ${svgWidth} ${chartBottom} Z`;
 
     let gridLines = "";
-    [100, 70, 50, 25, 0].forEach(p => {
-        let yVal = 200 - (p / 100 * 180);
-        gridLines += `<line x1="0" y1="${yVal}" x2="400" y2="${yVal}" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="5,5"/>`;
-        gridLines += `<text x="-10" y="${yVal + 4}" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="end" font-weight="bold">${p}%</text>`;
+    [100, 75, 50, 25, 0].forEach(p => {
+        let yVal = chartBottom - (p / 100 * chartH);
+        gridLines += `<line x1="0" y1="${yVal}" x2="${svgWidth}" y2="${yVal}" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3,4"/>`;
+        gridLines += `<text x="-10" y="${yVal + 3.5}" fill="rgba(244,244,245,0.42)" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end" font-weight="500">${p}%</text>`;
     });
 
     content.innerHTML = `
-        <div style="flex: 1; display:flex; justify-content:center; min-width:300px;">
-            <svg viewBox="-45 0 465 250" style="width:100%; max-width: 450px; overflow:visible;">
-                ${gridLines} <line x1="0" y1="20" x2="0" y2="200" stroke="rgba(255,255,255,0.2)" stroke-width="2"/> <line x1="0" y1="200" x2="400" y2="200" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
-                <path d="${pathD}" stroke="var(--primary)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px var(--primary));"/>
-                ${circles} ${xLabels}
+        <div class="stats-chart-wrap">
+            <svg viewBox="-42 0 458 242" style="width:100%; max-width: 440px; overflow:visible;">
+                <defs>
+                    <linearGradient id="weeklyAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" style="stop-color: var(--primary); stop-opacity: 0.24;" />
+                        <stop offset="100%" style="stop-color: var(--primary); stop-opacity: 0.0;" />
+                    </linearGradient>
+                </defs>
+                ${gridLines}
+                <line x1="0" y1="${chartBottom}" x2="${svgWidth}" y2="${chartBottom}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                <path d="${areaD}" fill="url(#weeklyAreaGrad)" />
+                <path d="${pathD}" stroke="var(--primary)" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                ${circles}
+                ${xLabels}
             </svg>
         </div>
-        <div style="flex: 1; display:flex; flex-direction:column; justify-content:center; min-width:250px;">${rowsHTML}</div>
+        <div class="stats-bars-wrap">${rowsHTML}</div>
     `;
 }
 
@@ -1909,11 +2008,11 @@ function renderExams() {
             return !allCategoryExamsCompleted;
         });
         categoryList.innerHTML = visibleCategories.length ? visibleCategories.map(category => `
-            <div class="exam-category-manager-item"><span>🗂️ <b>${escapeHTML(category.name)}</b><small>${escapeHTML(category.start)} → ${escapeHTML(category.end)}</small></span>
-            <button class="task-del" aria-label="Delete ${escapeHTML(category.name)} category" onclick="removeExamCategory(${Number(category.id)})">×</button></div>`).join('') : `<div class="exam-category-empty">${examCategories.length ? '🏆 Completed categories are in the trophy' : 'No categories yet'}</div>`;
+            <div class="exam-category-manager-item"><span>${UI_ICONS.folder} <b>${escapeHTML(category.name)}</b><small>${escapeHTML(category.start)} → ${escapeHTML(category.end)}</small></span>
+            <button class="task-del" aria-label="Delete ${escapeHTML(category.name)} category" onclick="removeExamCategory(${Number(category.id)})">${UI_ICONS.xSm}</button></div>`).join('') : `<div class="exam-category-empty">${examCategories.length ? 'Completed categories are in the trophy drawer.' : 'No categories yet.'}</div>`;
     }
     if(trackedExams.length === 0) { 
-        container.innerHTML = `<p style="text-align:center; opacity:0.5; font-size:0.8rem;">NO EXAMS TRACKED</p>`; 
+        container.innerHTML = `<p class="empty-state">No exams tracked yet.</p>`; 
         return; 
     }
     
@@ -1931,7 +2030,7 @@ function renderExams() {
         const diffDays = Math.round((examDate - today) / (1000 * 60 * 60 * 24));
         
         exam.diffDays = diffDays;
-        exam.examDateStr = examDate.toDateString().toUpperCase();
+        exam.examDateStr = examDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 
         if (diffDays < 0) {
             aced.push(exam);
@@ -1948,44 +2047,49 @@ function renderExams() {
     if (aced.length > 0) {
         const uncategorized = aced.filter(exam => !categoryForExam(exam));
         html += `
-        <details style="margin-bottom: 20px; outline: none;">
-            <summary style="list-style: none; text-align: center; cursor: pointer; font-size: 1.5rem; filter: drop-shadow(0 0 10px rgba(0,255,136,0.4)); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
-                🏆
-            </summary>
-            <div style="margin-top: 15px; animation: fadeIn 0.3s ease;">
+        <details class="trophy-drawer">
+            <summary>${UI_ICONS.trophy}<span>Completed (${aced.length})</span></summary>
+            <div style="margin-top: 8px;">
                 ${examCategories.map(category => {
                     const exams = aced.filter(exam => exam.date >= category.start && exam.date <= category.end);
                     if (!exams.length) return '';
-                    return `<details class="trophy-category"><summary>🗂️ ${escapeHTML(category.name)} <span>(${exams.length})</span></summary><div class="trophy-category-exams">${exams.map(exam => `
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; margin-bottom: 5px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.1); background: rgba(0,255,136,0.05);">
+                    return `<details class="trophy-category"><summary>${UI_ICONS.folder} ${escapeHTML(category.name)} <span>(${exams.length})</span></summary><div class="trophy-category-exams">${exams.map(exam => `
+                <div class="trophy-exam-row">
                     <div>
-                        <div style="font-weight: 900; font-size: 0.8rem; color: var(--done-green);">${escapeHTML(exam.name)}</div>
-                        <div style="font-size: 0.65rem; opacity: 0.6;">${escapeHTML(exam.examDateStr)}</div>
+                        <div class="trophy-exam-name">${escapeHTML(exam.name)}</div>
+                        <div class="trophy-exam-date">${escapeHTML(exam.examDateStr)}</div>
                     </div>
-                    <button class="task-del" style="font-size: 1.2rem; margin:0;" onclick="removeExam(${exam.id})">×</button>
+                    <button class="task-del" onclick="removeExam(${exam.id})" aria-label="Remove exam">${UI_ICONS.x}</button>
                 </div>`).join('')}</div></details>`;
                 }).join('')}
-                ${uncategorized.length ? `<details class="trophy-category"><summary>📋 Other <span>(${uncategorized.length})</span></summary><div class="trophy-category-exams">${uncategorized.map(exam => `
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; margin-bottom: 5px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.1); background: rgba(0,255,136,0.05);"><div><div style="font-weight: 900; font-size: 0.8rem; color: var(--done-green);">${escapeHTML(exam.name)}</div><div style="font-size: 0.65rem; opacity: 0.6;">${escapeHTML(exam.examDateStr)}</div></div><button class="task-del" style="font-size: 1.2rem; margin:0;" onclick="removeExam(${exam.id})">×</button></div>`).join('')}</div></details>` : ''}
+                ${uncategorized.length ? `<details class="trophy-category"><summary>${UI_ICONS.folder} Other <span>(${uncategorized.length})</span></summary><div class="trophy-category-exams">${uncategorized.map(exam => `
+                <div class="trophy-exam-row"><div><div class="trophy-exam-name">${escapeHTML(exam.name)}</div><div class="trophy-exam-date">${escapeHTML(exam.examDateStr)}</div></div><button class="task-del" onclick="removeExam(${exam.id})" aria-label="Remove exam">${UI_ICONS.x}</button></div>`).join('')}</div></details>` : ''}
             </div>
-            <div style="border-bottom: 1px dashed rgba(255,255,255,0.1); margin: 15px 0;"></div>
         </details>`;
     }
 
     if (pending.length > 0) {
         html += pending.map(exam => {
-            let dTxt = "", bCol = "var(--primary)";
-            if (exam.diffDays > 0) dTxt = `${exam.diffDays} DAYS LEFT`;
-            else if (exam.diffDays === 0) { dTxt = `TODAY! 🔥`; bCol = "var(--done-green)"; }
+            let dTxt = exam.diffDays > 0 ? `${exam.diffDays}d left` : 'Today';
+            let pillClass = exam.diffDays === 0 ? 'today' : 'upcoming';
+            let borderCol = exam.diffDays === 0 ? 'var(--done-green)' : 'var(--primary)';
+            const cat = categoryForExam(exam);
 
             return `
-            <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid ${bCol}; box-shadow: 0 0 10px rgba(0,0,0,0.5);">
-                <div><div style="font-weight: 900; font-size: 0.9rem;">${escapeHTML(exam.name)}</div><div style="font-size: 0.7rem; opacity: 0.7;">${escapeHTML(exam.examDateStr)}${categoryForExam(exam) ? ` · 🗂️ ${escapeHTML(categoryForExam(exam).name)}` : ''}</div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><div style="font-weight: 900; font-size: 0.8rem; color: ${bCol}; text-shadow: 0 0 10px ${bCol};">${dTxt}</div><button class="mini-tool-btn" onclick="generateExamStudyPlan(${exam.id})">PLAN</button><button class="task-del" onclick="removeExam(${exam.id})">×</button></div>
+            <div class="entity-row" style="border-left-color: ${borderCol};">
+                <div>
+                    <div class="entity-title">${escapeHTML(exam.name)}</div>
+                    <div class="entity-sub"><span>${escapeHTML(exam.examDateStr)}</span>${cat ? `<span>·</span>${UI_ICONS.folder}<span>${escapeHTML(cat.name)}</span>` : ''}</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 7px; flex-shrink: 0;">
+                    <span class="exam-countdown-pill ${pillClass}">${dTxt}</span>
+                    <button class="mini-tool-btn" onclick="generateExamStudyPlan(${exam.id})">Plan</button>
+                    <button class="task-del" onclick="removeExam(${exam.id})" aria-label="Remove exam">${UI_ICONS.x}</button>
+                </div>
             </div>`;
         }).join('');
     } else if (aced.length === 0) {
-        html += `<p style="text-align:center; opacity:0.5;">NO PENDING EXAMS</p>`;
+        html += `<p class="empty-state">No pending exams.</p>`;
     }
 
     container.innerHTML = html;
@@ -2013,7 +2117,7 @@ function setUndoAction(title, message, action) {
     if (!region) return;
     const toast = document.createElement('div');
     toast.className = 'toast warn undo-toast';
-    toast.innerHTML = `<strong>${escapeHTML(title)}</strong><span>${escapeHTML(message)}</span><button onclick="runUndoAction()">UNDO</button>`;
+    toast.innerHTML = `<strong>${escapeHTML(title)}</strong><span>${escapeHTML(message)}</span><button onclick="runUndoAction()">Undo</button>`;
     region.appendChild(toast);
     setTimeout(() => {
         if (toast.isConnected) {
@@ -2152,14 +2256,14 @@ function openToolModal(type) {
         health: renderHealthTool
     };
     title.innerText = ({
-        brief: 'TODAY BRIEF',
-        search: 'SEARCH TASKS',
-        calendar: 'CALENDAR VIEW',
-        priority: 'PRIORITY DASHBOARD',
-        recurring: 'RECURRING TASKS',
-        templates: 'TEMPLATES',
-        health: 'DATA HEALTH'
-    })[type] || 'TOOLS';
+        brief: 'Today Brief',
+        search: 'Search Tasks',
+        calendar: 'Calendar View',
+        priority: 'Priority Dashboard',
+        recurring: 'Recurring Tasks',
+        templates: 'Templates',
+        health: 'Data Health'
+    })[type] || 'Tools';
     content.innerHTML = renderers[type] ? renderers[type]() : '';
     openModal('toolModal');
 }
@@ -2184,8 +2288,8 @@ function renderTodayBriefTool() {
             <div><strong>${getDailyScore(today) ?? 0}%</strong><span>Progress</span></div>
         </div>
         <div class="tool-list">
-            <div><b>Next timed task</b><span>${timed ? `${escapeHTML(timed.text)} at ${formatTime12h(timed.startTime)}` : 'No timed task pending.'}</span></div>
-            <div><b>Closest exam</b><span>${nextExam ? `${escapeHTML(nextExam.name)} - ${nextExam.diff} day(s)` : 'No upcoming exam.'}</span></div>
+            <div><b>Next timed task</b><span>${timed ? `${escapeHTML(stripHabitPrefix(timed.text))} at ${formatTime12h(timed.startTime)}` : 'No timed task pending.'}</span></div>
+            <div><b>Closest exam</b><span>${nextExam ? `${escapeHTML(nextExam.name)} · ${nextExam.diff} day(s)` : 'No upcoming exam.'}</span></div>
         </div>
     `;
 }
@@ -2193,14 +2297,14 @@ function renderTodayBriefTool() {
 function renderSearchTool() {
     return `
         <div class="tool-actions">
-            <input id="taskSearchInput" type="text" placeholder="SEARCH TASKS..." oninput="runTaskSearch()" style="flex:1;">
+            <input id="taskSearchInput" type="text" placeholder="Search tasks..." oninput="runTaskSearch()" style="flex:1;">
             <select id="taskSearchFilter" onchange="runTaskSearch()">
-                <option value="all">ALL</option>
-                <option value="pending">PENDING</option>
-                <option value="done">DONE</option>
-                <option value="missed">MISSED</option>
-                <option value="high">HIGH</option>
-                <option value="timed">TIMED</option>
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="done">Done</option>
+                <option value="missed">Missed</option>
+                <option value="high">High</option>
+                <option value="timed">Timed</option>
             </select>
         </div>
         <div id="taskSearchResults" class="tool-list">${renderTaskSearchResults('', 'all')}</div>
@@ -2229,8 +2333,8 @@ function renderTaskSearchResults(query, filter) {
     if (rows.length === 0) return `<p class="empty-state">No matching tasks.</p>`;
     return rows.map(({ date, task }) => `
         <div onclick="jumpToDate('${date}')">
-            <b>${escapeHTML(task.text)}</b>
-            <span>${date} ${task.startTime ? `- ${formatTime12h(task.startTime)}` : ''} ${task.done ? '- DONE' : ''}</span>
+            <b>${escapeHTML(stripHabitPrefix(task.text))}</b>
+            <span>${date}${task.startTime ? ` · ${formatTime12h(task.startTime)}` : ''}${task.done ? ' · Done' : ''}</span>
         </div>
     `).join('');
 }
@@ -2258,7 +2362,7 @@ function renderPriorityTool() {
     const rows = getTaskRows().filter(({ task }) => task.priority === 'prio-high' && !task.done).slice(0, 80);
     if (rows.length === 0) return `<p class="empty-state">No open high-priority tasks.</p>`;
     return `<div class="tool-list">${rows.map(({ date, task }) => `
-        <div onclick="jumpToDate('${date}')"><b>${escapeHTML(task.text)}</b><span>${date}${task.startTime ? ` - ${formatTime12h(task.startTime)}` : ''}</span></div>
+        <div onclick="jumpToDate('${date}')"><b>${escapeHTML(stripHabitPrefix(task.text))}</b><span>${date}${task.startTime ? ` · ${formatTime12h(task.startTime)}` : ''}</span></div>
     `).join('')}</div>`;
 }
 
@@ -2266,19 +2370,19 @@ function renderRecurringTool() {
     const today = dateKeyFromLocal(new Date());
     return `
         <div class="tool-actions stacked">
-            <input id="recurringText" type="text" placeholder="RECURRING TASK...">
+            <input id="recurringText" type="text" placeholder="Recurring task name...">
             <div class="tool-actions">
-                <select id="recurringFrequency"><option value="daily">DAILY</option><option value="weekdays">WEEKDAYS</option><option value="weekly">WEEKLY</option><option value="custom">CUSTOM DAYS</option></select>
-                <select id="recurringPriority"><option value="prio-high">HIGH</option><option value="prio-med" selected>MED</option><option value="prio-low">LOW</option></select>
+                <select id="recurringFrequency"><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option><option value="custom">Custom days</option></select>
+                <select id="recurringPriority"><option value="prio-high">High</option><option value="prio-med" selected>Med</option><option value="prio-low">Low</option></select>
                 <input id="recurringStart" type="date" value="${today}">
             </div>
             <div class="day-picker">
                 ${['S','M','T','W','T','F','S'].map((d, i) => `<label><input class="recurring-day" type="checkbox" value="${i}">${d}</label>`).join('')}
             </div>
-            <button class="add-btn" onclick="addRecurringTask()">ADD RECURRING TASK</button>
+            <button class="add-btn" onclick="addRecurringTask()">Add recurring task</button>
         </div>
         <div class="tool-list">
-            ${recurringTasks.length ? recurringTasks.map(r => `<div><b>${escapeHTML(r.text)}</b><span>${escapeHTML(r.frequency || 'daily')}</span><button onclick="removeRecurringTask(${Number(r.id)})">REMOVE</button></div>`).join('') : '<p class="empty-state">No recurring tasks yet.</p>'}
+            ${recurringTasks.length ? recurringTasks.map(r => `<div><b>${escapeHTML(r.text)}</b><span>${escapeHTML(toTitleCase(r.frequency || 'daily'))}</span><button onclick="removeRecurringTask(${Number(r.id)})">Remove</button></div>`).join('') : '<p class="empty-state">No recurring tasks yet.</p>'}
         </div>
     `;
 }
@@ -2287,11 +2391,11 @@ function renderTemplatesTool() {
     const today = dateKeyFromLocal(new Date());
     return `
         <div class="tool-actions">
-            <input id="templateName" type="text" placeholder="TEMPLATE NAME..." style="flex:1;">
-            <button class="add-btn" onclick="saveTemplateFromToday()">SAVE TODAY</button>
+            <input id="templateName" type="text" placeholder="Template name..." style="flex:1;">
+            <button class="add-btn" onclick="saveTemplateFromToday()">Save today</button>
         </div>
         <div class="tool-list">
-            ${plannerTemplates.length ? plannerTemplates.map(t => `<div><b>${escapeHTML(t.name)}</b><span>${safeArray(t.tasks).length} task(s)</span><button onclick="applyTemplate(${Number(t.id)})">APPLY</button><button onclick="removeTemplate(${Number(t.id)})">REMOVE</button></div>`).join('') : `<p class="empty-state">No templates. Save ${today} as your first template.</p>`}
+            ${plannerTemplates.length ? plannerTemplates.map(t => `<div><b>${escapeHTML(t.name)}</b><span>${safeArray(t.tasks).length} task(s)</span><button onclick="applyTemplate(${Number(t.id)})">Apply</button><button onclick="removeTemplate(${Number(t.id)})">Remove</button></div>`).join('') : `<p class="empty-state">No templates yet. Save ${today} as your first template.</p>`}
         </div>
     `;
 }
@@ -2534,10 +2638,18 @@ function initPWAEnhancements() {
 }
 
 if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let swRefreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+    });
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
             .then(reg => {
                 console.log('Service Worker Registered!', reg);
+                reg.update().catch(() => {});
                 reg.addEventListener('updatefound', () => {
                     const worker = reg.installing;
                     if (!worker) return;

@@ -4,20 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="PRO PLANNER is an offline-first planner for tasks, goals, habits, exams, focus sessions, and progress tracking.">
-    
+
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/png" href="./icon.png">
     <link rel="apple-touch-icon" href="./icon-192.png">
-    
+
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0c0d11">
 
     <title>PLANNER</title>
-    
-    <link rel="stylesheet" href="./style.css?v=17">
-    
+
+    <script>
+        if (localStorage.getItem('vibeColorMode') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css?v=20">
+
     <script defer src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
@@ -29,285 +39,620 @@
 <div class="bg-overlay" id="bgOverlay"></div>
 
 <header>
-    <h1>PRO PLANNER</h1>
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+        </span>
+        <h1>Pro Planner</h1>
+    </div>
+
     <div class="controls-row" id="navControlsRow">
-        <div class="streak-badge draggable-nav" id="nav-streak" draggable="true">🔥 <span id="streakCount">0</span></div>
-        <button class="action-btn draggable-nav" id="nav-timer" draggable="true" onclick="openModal('pomodoroModal')">⏱️ TIMER</button>
-        <button class="action-btn draggable-nav" id="nav-habits" draggable="true" onclick="openModal('habitsModal')">HABITS</button>
-        <button class="action-btn draggable-nav" id="nav-exams" draggable="true" onclick="openModal('examModal')">🎯 EXAMS</button>
-        <button class="action-btn draggable-nav" id="nav-stats" draggable="true" onclick="openModal('statsModal')">📊 STATS</button>
-        
+        <div class="streak-badge draggable-nav" id="nav-streak" draggable="true" title="Current streak (70%+ daily score)">
+            <svg class="streak-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+            <span id="streakCount">0</span>
+        </div>
+
+        <button class="action-btn draggable-nav" id="nav-timer" draggable="true" onclick="openModal('pomodoroModal')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="10" y1="2" x2="14" y2="2"></line>
+                <line x1="12" y1="14" x2="15" y2="11"></line>
+                <circle cx="12" cy="14" r="8"></circle>
+            </svg>
+            <span>Timer</span>
+        </button>
+
+        <button class="action-btn draggable-nav" id="nav-habits" draggable="true" onclick="openModal('habitsModal')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m17 2 4 4-4 4"></path>
+                <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                <path d="m7 22-4-4 4-4"></path>
+                <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <span>Habits</span>
+        </button>
+
+        <button class="action-btn draggable-nav" id="nav-exams" draggable="true" onclick="openModal('examModal')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="6"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+            <span>Exams</span>
+        </button>
+
+        <button class="action-btn draggable-nav" id="nav-stats" draggable="true" onclick="openModal('statsModal')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="M18 17V9"></path>
+                <path d="M13 17V5"></path>
+                <path d="M8 17v-3"></path>
+            </svg>
+            <span>Stats</span>
+        </button>
+
         <div class="dropdown-container draggable-nav" id="nav-data-menu" draggable="true">
-            
-            <button class="action-btn dropdown-btn" onclick="toggleDropdown(event)" style="font-size: 1.1rem; padding: 4px 10px;">⋮</button>
+            <button class="action-btn dropdown-btn icon-only-btn" onclick="toggleDropdown(event)" title="More tools" aria-label="More tools">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                </svg>
+            </button>
             <div class="dropdown-menu" id="dataDropdown">
-                <button class="dropdown-item" onclick="openCommandPalette()">COMMAND PALETTE</button>
-                <button class="dropdown-item" onclick="openToolModal('brief')">TODAY BRIEF</button>
-                <button class="dropdown-item" onclick="openToolModal('search')">SEARCH TASKS</button>
-                <button class="dropdown-item" onclick="openToolModal('calendar')">CALENDAR VIEW</button>
-                <button class="dropdown-item" onclick="openToolModal('priority')">PRIORITY DASHBOARD</button>
-                <button class="dropdown-item" onclick="openToolModal('recurring')">RECURRING TASKS</button>
-                <button class="dropdown-item" onclick="openToolModal('templates')">TEMPLATES</button>
-                <button class="dropdown-item" onclick="openToolModal('health')">DATA HEALTH</button>
-                <button class="dropdown-item" onclick="exportBackup()">💾 BACKUP DATA</button>
-                <button class="dropdown-item" onclick="document.getElementById('importFile').click()">📂 RESTORE DATA</button>
+                <button class="dropdown-item" onclick="openCommandPalette()">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    <span>Command Palette</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+                <button class="dropdown-item" onclick="openToolModal('brief')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <span>Today Brief</span>
+                </button>
+                <button class="dropdown-item" onclick="openToolModal('search')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span>Search Tasks</span>
+                </button>
+                <button class="dropdown-item" onclick="openToolModal('calendar')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                        <line x1="16" x2="16" y1="2" y2="6"></line>
+                        <line x1="8" x2="8" y1="2" y2="6"></line>
+                        <line x1="3" x2="21" y1="10" y2="10"></line>
+                    </svg>
+                    <span>Calendar View</span>
+                </button>
+                <button class="dropdown-item" onclick="openToolModal('priority')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" x2="4" y1="22" y2="15"></line>
+                    </svg>
+                    <span>Priority Dashboard</span>
+                </button>
+                <button class="dropdown-item" onclick="openToolModal('recurring')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                        <path d="M21 3v5h-5"></path>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                        <path d="M8 16H3v5"></path>
+                    </svg>
+                    <span>Recurring Tasks</span>
+                </button>
+                <button class="dropdown-item" onclick="openToolModal('templates')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="7" x="3" y="3" rx="1"></rect>
+                        <rect width="9" height="7" x="3" y="14" rx="1"></rect>
+                        <rect width="5" height="7" x="16" y="14" rx="1"></rect>
+                    </svg>
+                    <span>Templates</span>
+                </button>
+                <button class="dropdown-item" onclick="openToolModal('health')">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                    <span>Data Health</span>
+                </button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" onclick="exportBackup()">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Backup Data</span>
+                </button>
+                <button class="dropdown-item" onclick="document.getElementById('importFile').click()">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Restore Data</span>
+                </button>
             </div>
         </div>
 
-        <button class="action-btn accent draggable-nav" id="nav-settings" draggable="true" onclick="openModal('settingsModal')">⚙️ SETTINGS</button>
-        <button class="action-btn draggable-nav hidden" id="installAppBtn" draggable="true" onclick="installApp()">INSTALL</button>
-   
+        <button class="action-btn icon-only-btn theme-toggle-btn draggable-nav" id="nav-theme" type="button" draggable="true" onclick="toggleColorMode()" title="Switch to light mode" aria-label="Switch to light mode" aria-pressed="false">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+        </button>
+
+        <button class="action-btn accent draggable-nav" id="nav-settings" draggable="true" onclick="openModal('settingsModal')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+        </button>
+
+        <button class="action-btn draggable-nav hidden" id="installAppBtn" draggable="true" onclick="installApp()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Install</span>
+        </button>
+
         <input type="file" id="importFile" style="display:none" accept=".json" onchange="importBackup(event)">
     </div>
 </header>
+
 <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
-<div class="quote-banner" id="quoteBanner">LOADING MOTIVATION...</div>
+<div class="quote-banner" id="quoteBanner">Loading daily focus...</div>
 
 <div class="daily-wrapper">
     <div class="date-selector-area">
-        DATE: <input type="date" id="datePicker">
-        <button class="add-btn" onclick="createDay(true)">+ ADD DAY</button>
-        <span style="margin: 0 15px; opacity: 0.2; font-size: 1.2rem; font-weight: 300;">|</span>
-        MONTH: <input type="month" id="monthPicker">
-        <button class="add-btn" onclick="createMonth()">+ ADD MONTH</button>
-        <button class="month-delete-btn" onclick="deleteSelectedMonth()" title="Delete selected month" aria-label="Delete selected month">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M3 6h18"></path>
-                <path d="M8 6V4h8v2"></path>
-                <path d="M6 6l1 16h10l1-16"></path>
-                <path d="M10 10v8"></path>
-                <path d="M14 10v8"></path>
+        <div class="toolbar-group">
+            <span class="toolbar-label">Day</span>
+            <input type="date" id="datePicker" aria-label="Select day">
+            <button class="add-btn toolbar-add-btn" onclick="createDay(true)">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path><path d="M12 5v14"></path>
+                </svg>
+                <span>Add day</span>
+            </button>
+        </div>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <div class="toolbar-group">
+            <span class="toolbar-label">Month</span>
+            <input type="month" id="monthPicker" aria-label="Select month">
+            <button class="add-btn toolbar-add-btn" onclick="createMonth()">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path><path d="M12 5v14"></path>
+                </svg>
+                <span>Add month</span>
+            </button>
+            <button class="month-delete-btn" onclick="deleteSelectedMonth()" title="Delete selected month" aria-label="Delete selected month">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path d="M3 6h18"></path>
+                    <path d="M8 6V4h8v2"></path>
+                    <path d="M6 6l1 14h10l1-14"></path>
+                    <path d="M10 11v5"></path>
+                    <path d="M14 11v5"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="nav-controls">
+        <button class="arrow" onclick="scrollTimeline(-450)" aria-label="Scroll left" title="Previous days">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+            </svg>
+        </button>
+        <button class="action-btn accent jump-today-btn" onclick="scrollToToday()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="6"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+            <span>Jump to Today</span>
+        </button>
+        <button class="arrow" onclick="scrollTimeline(450)" aria-label="Scroll right" title="Next days">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
             </svg>
         </button>
     </div>
 
-    <div class="nav-controls">
-        <button class="arrow" onclick="scrollTimeline(-450)">←</button>
-        <button class="action-btn accent" style="padding: 8px 20px; font-size: 0.75rem;" onclick="scrollToToday()">🎯 JUMP TO TODAY</button>
-        <button class="arrow" onclick="scrollTimeline(450)">→</button>
-    </div>
-    
     <div id="daily-container"></div>
 </div>
 
 <div class="bottom-goals">
-    <div class="card" style="height: 340px;">
-        <h2>🗓️ MONTHLY FOCUS</h2>
+    <div class="card goal-card">
+        <h2 class="section-heading">
+            <span class="heading-icon">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                    <line x1="16" x2="16" y1="2" y2="6"></line>
+                    <line x1="8" x2="8" y1="2" y2="6"></line>
+                    <line x1="3" x2="21" y1="10" y2="10"></line>
+                    <path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path>
+                    <path d="M8 18h.01"></path><path d="M12 18h.01"></path>
+                </svg>
+            </span>
+            <span>Monthly Focus</span>
+        </h2>
         <div class="input-group">
-            <input type="text" id="in-month" placeholder="NEW GOAL..." onkeydown="if(event.key==='Enter') addGoal('month')">
-            <button class="add-btn" onclick="addGoal('month')">ADD</button>
+            <input type="text" id="in-month" placeholder="Add a monthly goal..." onkeydown="if(event.key==='Enter') addGoal('month')">
+            <button class="add-btn" onclick="addGoal('month')">Add</button>
         </div>
-     
         <ul id="list-month"></ul>
     </div>
-    <div class="card" style="height: 340px;">
-        <h2>🏆 YEARLY VISION</h2>
+
+    <div class="card goal-card">
+        <h2 class="section-heading">
+            <span class="heading-icon">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+            </span>
+            <span>Yearly Vision</span>
+        </h2>
         <div class="input-group">
-            <input type="text" id="in-year" placeholder="BIG PICTURE..." onkeydown="if(event.key==='Enter') addGoal('year')">
-            <button class="add-btn" onclick="addGoal('year')">ADD</button>
+            <input type="text" id="in-year" placeholder="Add a big-picture goal..." onkeydown="if(event.key==='Enter') addGoal('year')">
+            <button class="add-btn" onclick="addGoal('year')">Add</button>
         </div>
         <ul id="list-year"></ul>
     </div>
-    <div class="card" style="height: 340px;">
-      
-        <h2>📈 ARCHIVES</h2>
-        <div id="report-list" style="overflow-y: auto; flex-grow: 1; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1);"></div>
-        <button class="add-btn" onclick="manualArchive()" style="width: 100%; font-size: 0.75rem;">GENERATE PREV MONTH REPORT</button>
+
+    <div class="card goal-card">
+        <h2 class="section-heading">
+            <span class="heading-icon">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="5" x="2" y="3" rx="1"></rect>
+                    <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path>
+                    <path d="M10 12h4"></path>
+                </svg>
+            </span>
+            <span>Archives</span>
+        </h2>
+        <div id="report-list" class="report-list-container"></div>
+        <button class="add-btn archive-btn" onclick="manualArchive()">Generate prev month report</button>
     </div>
 </div>
 
-
+<!-- Habits Modal -->
 <div id="habitsModal" class="modal-overlay">
     <div class="modal-card">
-        <h2>HABIT BLUEPRINT</h2>
-        <p style="font-size:0.7rem; opacity:0.7; text-align:center; margin-top:-10px; margin-bottom: 20px;">These habits auto-fill every new day.</p>
-        <div class="input-group" style="margin-bottom: 15px;">
-            <input type="text" id="habitName" placeholder="HABIT (e.g. WORKOUT)" onkeydown="if(event.key==='Enter') addHabit()">
-            <button class="icon-btn" type="button" onclick="document.getElementById('habit-time-row').classList.toggle('show')" title="Set habit time" aria-label="Set habit start and end time">
-                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m17 2 4 4-4 4"></path>
+                    <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                    <path d="m7 22-4-4 4-4"></path>
+                    <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span>Habit Blueprint</span>
+            </h2>
+            <button class="modal-close-x" onclick="closeModal('habitsModal')" aria-label="Close habits">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
             </button>
-            <button class="add-btn" onclick="addHabit()">ADD</button>
+        </div>
+        <p class="modal-subtitle">These habits auto-fill every new day.</p>
+        <div class="input-group">
+            <input type="text" id="habitName" placeholder="Habit (e.g. Workout)" onkeydown="if(event.key==='Enter') addHabit()">
+            <button class="icon-btn" type="button" onclick="document.getElementById('habit-time-row').classList.toggle('show')" title="Set habit time" aria-label="Set habit start and end time">
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </button>
+            <button class="add-btn" onclick="addHabit()">Add</button>
         </div>
         <div class="time-picker-row habit-time-row" id="habit-time-row">
             <input type="time" id="habit-st-time" aria-label="Habit start time">
-            <span style="font-size:0.7rem; opacity:0.5; font-weight:900;">TO</span>
+            <span class="time-sep">to</span>
             <input type="time" id="habit-en-time" aria-label="Habit end time">
         </div>
-        <ul id="habitList" style="flex-grow: 1; overflow-y: auto; max-height: 300px; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;"></ul>
-        <button class="action-btn" onclick="closeModal('habitsModal')" style="align-self:center; width:100%; margin-top: auto;">CLOSE</button>
+        <ul id="habitList" class="modal-list-scroll"></ul>
+        <button class="action-btn modal-footer-btn" onclick="closeModal('habitsModal')">Close</button>
     </div>
 </div>
+
+<!-- Settings Modal -->
 <div id="settingsModal" class="modal-overlay">
-    <div class="modal-card" style="position: relative; max-height: 85vh; overflow-y: auto;">
-        <button onclick="closeModal('settingsModal')" style="position: absolute; top: 15px; right: 20px; background: none; border: none; color: rgba(255,255,255,0.4); font-size: 1.5rem; cursor: pointer; transition: 0.2s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='#ff7675'" onmouseout="this.style.transform='scale(1)'; this.style.color='rgba(255,255,255,0.4)'">✖</button>
-        <h2>⚙️ SETTINGS</h2>
-        
-        <div class="setting-row" style="flex-direction: column; align-items: stretch; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 20px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                <span style="color: var(--primary); text-shadow: 0 0 10px rgba(162, 155, 254, 0.3); font-weight: 900;">☁️ CLOUD SYNC</span>
-                <span id="syncStatus" style="font-size: 0.65rem; opacity: 0.6; text-align: right; text-transform: none;">Sync is paused.</span>
+    <div class="modal-card settings-modal-card">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Settings</span>
+            </h2>
+            <button class="modal-close-x" onclick="closeModal('settingsModal')" aria-label="Close settings">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+
+        <div class="settings-scroll">
+            <div class="sync-panel">
+                <div class="sync-panel-top">
+                    <span class="sync-panel-label">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                        </svg>
+                        <span>Cloud Sync</span>
+                    </span>
+                    <span id="syncStatus" class="sync-status-text">Sync is paused.</span>
+                </div>
+                <button class="add-btn auth-btn" id="authBtnModal" onclick="toggleAuth()">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="11" x="3" y="11" rx="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>Login with Google</span>
+                </button>
             </div>
-            <button class="add-btn" id="authBtnModal" onclick="toggleAuth()" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); transition: 0.3s;">🔒 LOGIN WITH GOOGLE</button>
-        </div>
 
-        <div class="setting-row">
-            <span>THEME COLOR</span>
-            <div class="color-picker">
-                <div class="color-swatch" style="background: #a29bfe;" onclick="setThemeColor('#a29bfe', this)"></div>
-                <div class="color-swatch" style="background: #ff7675;" onclick="setThemeColor('#ff7675', this)"></div>
-                <div class="color-swatch" style="background: #55efc4;" onclick="setThemeColor('#55efc4', this)"></div>
-                <div class="color-swatch" style="background: #74b9ff;" onclick="setThemeColor('#74b9ff', this)"></div>
-                <input type="color" id="customColorPicker" style="width: 25px; height: 25px; padding: 0; border: none; cursor: pointer;" onchange="setThemeColor(this.value, this)">
+            <div class="setting-row">
+                <span>Theme color</span>
+                <div class="color-picker">
+                    <div class="color-swatch" data-color="#a29bfe" style="background: #a29bfe;" onclick="setThemeColor('#a29bfe', this)" title="Lavender"></div>
+                    <div class="color-swatch" data-color="#ff7675" style="background: #ff7675;" onclick="setThemeColor('#ff7675', this)" title="Coral"></div>
+                    <div class="color-swatch" data-color="#55efc4" style="background: #55efc4;" onclick="setThemeColor('#55efc4', this)" title="Mint"></div>
+                    <div class="color-swatch" data-color="#74b9ff" style="background: #74b9ff;" onclick="setThemeColor('#74b9ff', this)" title="Sky"></div>
+                    <input type="color" id="customColorPicker" class="custom-color-input" title="Custom accent color" onchange="setThemeColor(this.value, this)">
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <span>Background dimming</span>
+                <input type="range" id="bgDimSlider" min="0" max="0.9" step="0.1" value="0.4" oninput="updateDimming()">
+            </div>
+
+            <div class="setting-row">
+                <span>Work duration (mins)</span>
+                <input type="number" id="workTimeInput" min="1" max="120" class="setting-number-input">
+            </div>
+
+            <div class="setting-row">
+                <span>Break duration (mins)</span>
+                <input type="number" id="breakTimeInput" min="1" max="60" class="setting-number-input">
+            </div>
+
+            <div class="setting-row">
+                <span>Sound alarm</span>
+                <div class="custom-checkbox" id="soundToggleCheck" onclick="toggleSettingsCheck('soundToggle')"></div>
+                <input type="checkbox" id="soundToggle" style="display:none;" onchange="if(this.checked) playAlarm()">
+            </div>
+
+            <div class="setting-row">
+                <span>Notification sound</span>
+                <select id="soundTypeSelect" onchange="testSound()" class="setting-select">
+                    <option value="classic">Classic beep</option>
+                    <option value="chime">Soft chime</option>
+                    <option value="digital">Digital pulse</option>
+                    <option value="chord">Success chord</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <span>Desktop notifications</span>
+                <div class="custom-checkbox" id="notifToggleCheck" onclick="toggleSettingsCheck('notifToggle'); if(document.getElementById('notifToggle').checked) requestNotificationPermission();"></div>
+                <input type="checkbox" id="notifToggle" style="display:none;">
+            </div>
+
+            <div class="setting-row stacked">
+                <span>Custom work end message</span>
+                <input type="text" id="workMsgInput" placeholder="Time for a break!" style="width: 100%;">
+            </div>
+
+            <div class="setting-row stacked">
+                <span>Custom break end message</span>
+                <input type="text" id="breakMsgInput" placeholder="Back to work!" style="width: 100%;">
+            </div>
+
+            <div class="setting-row stacked">
+                <span class="setting-accent-label">Custom 100% completion message</span>
+                <textarea id="hundredMsgInput" class="setting-textarea" placeholder="Write a message to celebrate completing every task..."></textarea>
+            </div>
+
+            <div class="settings-divider"></div>
+            <h3 class="settings-subheading">Custom Alarm / Reminder</h3>
+            <div class="input-group" style="margin-bottom: 4px;">
+                <input type="text" id="customRemMsg" placeholder="Message (e.g. Drink water)">
+                <input type="number" id="customRemTime" placeholder="Mins" class="setting-rem-mins">
+                <button class="add-btn" onclick="setCustomReminder()">Start</button>
             </div>
         </div>
 
-        <div class="setting-row">
-            <span>BACKGROUND DIMMING</span>
-            <input type="range" id="bgDimSlider" min="0" max="0.9" step="0.1" value="0.4" oninput="updateDimming()">
-        </div>
-
-        <div class="setting-row">
-            <span>WORK DURATION (MINS)</span>
-            <input type="number" id="workTimeInput" min="1" max="120" style="width: 70px; text-align: center; font-size: 0.9rem;">
-        </div>
-        
-        <div class="setting-row">
-            <span>BREAK DURATION (MINS)</span>
-            <input type="number" id="breakTimeInput" min="1" max="60" style="width: 70px; text-align: center; font-size: 0.9rem;">
-        </div>
-
-        <div class="setting-row">
-            <span>SOUND ALARM</span>
-            <div class="custom-checkbox" id="soundToggleCheck" onclick="toggleSettingsCheck('soundToggle')"></div>
-            <input type="checkbox" id="soundToggle" style="display:none;" onchange="if(this.checked) playAlarm()">
-        </div>
-
-        <div class="setting-row">
-            <span>NOTIFICATION SOUND</span>
-            <select id="soundTypeSelect" onchange="testSound()" style="padding: 6px; font-weight: bold; cursor: pointer;">
-                <option value="classic">CLASSIC BEEP</option>
-                <option value="chime">SOFT CHIME</option>
-                <option value="digital">DIGITAL PULSE</option>
-                <option value="chord">SUCCESS CHORD</option>
-            </select>
-        </div>
-
-        <div class="setting-row">
-            <span>DESKTOP NOTIFICATIONS</span>
-            <div class="custom-checkbox" id="notifToggleCheck" onclick="toggleSettingsCheck('notifToggle'); if(document.getElementById('notifToggle').checked) requestNotificationPermission();"></div>
-            <input type="checkbox" id="notifToggle" style="display:none;">
-        </div>
-
-        <div class="setting-row" style="flex-direction: column; align-items: flex-start; gap: 6px;">
-            <span>CUSTOM WORK END MSG</span>
-            <input type="text" id="workMsgInput" placeholder="TIME FOR A BREAK! ☕" style="width: 100%;">
-        </div>
-
-        <div class="setting-row" style="flex-direction: column; align-items: flex-start; gap: 6px;">
-            <span>CUSTOM BREAK END MSG</span>
-            <input type="text" id="breakMsgInput" placeholder="BACK TO WORK! 🚀" style="width: 100%;">
-        </div> 
-
-        <div class="setting-row" style="flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 15px;">
-            <span style="color: var(--primary); text-shadow: 0 0 10px rgba(162, 155, 254, 0.3); font-weight: 900;">CUSTOM 100% COMPLETION MSG</span>
-            <textarea id="hundredMsgInput" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.4); color: white; font-weight: 800; font-family: inherit; resize: vertical; min-height: 60px;" placeholder="Type your aggressive motivation here..."></textarea>
-        </div>
-
-        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;"></div>
-        <h3 style="font-size: 0.8rem; color: var(--primary); margin-top: 0; margin-bottom: 12px; text-shadow: 0 0 10px rgba(162, 155, 254, 0.3);">CUSTOM ALARM / REMINDER</h3>
-        <div class="input-group" style="margin-bottom: 0;">
-            <input type="text" id="customRemMsg" placeholder="MSG (e.g. Drink Water)">
-            <input type="number" id="customRemTime" placeholder="MINS" style="width: 60px; text-align: center;">
-            <button class="add-btn" onclick="setCustomReminder()">START</button>
-        </div>
-
-        <button class="add-btn" onclick="saveSettings(); closeModal('settingsModal')" style="margin-top: 20px; width: 100%; padding: 12px;">SAVE & CLOSE SETTINGS</button>
+        <button class="add-btn modal-footer-btn" onclick="saveSettings(); closeModal('settingsModal')">Save &amp; Close</button>
     </div>
 </div>
 
+<!-- Pomodoro Modal -->
 <div id="pomodoroModal" class="modal-overlay">
-    <div class="modal-card">
-        <h2>⏰ FOCUS TIMER</h2>
+    <div class="modal-card timer-modal-card">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="10" y1="2" x2="14" y2="2"></line>
+                    <line x1="12" y1="14" x2="15" y2="11"></line>
+                    <circle cx="12" cy="14" r="8"></circle>
+                </svg>
+                <span>Focus Timer</span>
+            </h2>
+            <button class="modal-close-x" onclick="closeModal('pomodoroModal')" aria-label="Close timer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
         <div class="timer-mode">
-            <button class="mode-btn active" id="btnWork" onclick="setTimerMode('work')">WORK (25m)</button>
-            <button class="mode-btn" id="btnBreak" onclick="setTimerMode('break')">BREAK (5m)</button>
+            <button class="mode-btn active" id="btnWork" onclick="setTimerMode('work')">Work (25m)</button>
+            <button class="mode-btn" id="btnBreak" onclick="setTimerMode('break')">Break (5m)</button>
         </div>
         <div class="timer-display" id="timerDisplay">25:00</div>
         <div class="timer-controls">
-            <button class="add-btn" id="btnTimerStart" onclick="toggleTimer()" style="padding: 10px 25px; font-size: 0.9rem;">START</button>
-            <button class="action-btn" onclick="resetTimer()" style="padding: 10px 25px; font-size: 0.9rem;">RESET</button>
+            <button class="add-btn timer-primary-btn" id="btnTimerStart" onclick="toggleTimer()">Start</button>
+            <button class="action-btn timer-secondary-btn" onclick="resetTimer()">Reset</button>
         </div>
-        <button class="action-btn" onclick="closeModal('pomodoroModal')" style="width: 100%; margin-top: 10px;">CLOSE</button>
+        <button class="action-btn modal-footer-btn" onclick="closeModal('pomodoroModal')">Close</button>
     </div>
 </div>
 
+<!-- Weekly Stats Modal -->
 <div id="statsModal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 800px; width: 95%;">
-        <h2>📊 WEEKLY STATS</h2>
-        <div id="statsContent" style="display:flex; flex-direction:row; gap:30px; margin-bottom: 20px; flex-grow:1; justify-content:center; align-items:center; flex-wrap: wrap;"></div>
-        <button class="action-btn" onclick="closeModal('statsModal')" style="align-self:center; width:100%; margin-top: 15px;">CLOSE</button>
+    <div class="modal-card stats-modal-card">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18"></path>
+                    <path d="M18 17V9"></path>
+                    <path d="M13 17V5"></path>
+                    <path d="M8 17v-3"></path>
+                </svg>
+                <span>Weekly Stats</span>
+            </h2>
+            <button class="modal-close-x" onclick="closeModal('statsModal')" aria-label="Close stats">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <div id="statsContent" class="stats-content-grid"></div>
+        <button class="action-btn modal-footer-btn" onclick="closeModal('statsModal')">Close</button>
     </div>
 </div>
 
+<!-- Exam Tracker Modal -->
 <div id="examModal" class="modal-overlay">
-    <div class="modal-card">
-        <h2>🎯 EXAM TRACKER</h2>
-        <div class="input-group" style="margin-bottom: 15px;">
-            <input type="text" id="examName" placeholder="EXAM (e.g. FINALS)">
-            <input type="date" id="examDate">
-            <button class="add-btn" onclick="addExam()">ADD</button>
+    <div class="modal-card exam-modal-card">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+                <span>Exam Tracker</span>
+            </h2>
+            <button class="modal-close-x" onclick="closeModal('examModal')" aria-label="Close exam tracker">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <div class="input-group">
+            <input type="text" id="examName" placeholder="Exam (e.g. Finals)">
+            <input type="date" id="examDate" aria-label="Exam date">
+            <button class="add-btn" onclick="addExam()">Add</button>
         </div>
         <details class="exam-category-manager">
-            <summary>＋ 🗂️ CATEGORIES</summary>
+            <summary>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+                </svg>
+                <span>Categories</span>
+            </summary>
             <div class="exam-category-form">
-                <input type="text" id="examCategoryName" placeholder="CATEGORY NAME">
-                <label>FROM <input type="date" id="examCategoryStart" aria-label="Category start date"></label>
-                <label>TO <input type="date" id="examCategoryEnd" aria-label="Category end date"></label>
-                <button class="add-btn" onclick="addExamCategory()">＋</button>
+                <input type="text" id="examCategoryName" placeholder="Category name">
+                <label>From <input type="date" id="examCategoryStart" aria-label="Category start date"></label>
+                <label>To <input type="date" id="examCategoryEnd" aria-label="Category end date"></label>
+                <button class="add-btn" onclick="addExamCategory()" aria-label="Add category">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                </button>
             </div>
             <div id="examCategoryList" class="exam-category-list"></div>
         </details>
-        <div id="examList" style="flex-grow: 1; overflow-y: auto; max-height: 300px; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;"></div>
-        <button class="action-btn" onclick="closeModal('examModal')" style="align-self:center; width:100%; margin-top: auto;">CLOSE</button>
+        <div id="examList" class="modal-list-scroll"></div>
+        <button class="action-btn modal-footer-btn" onclick="closeModal('examModal')">Close</button>
     </div>
 </div>
 
+<!-- Monthly Report Modal -->
 <div id="reportModal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 700px; width: 95%; max-height: 90vh; overflow-y: auto;">
-        <h2 id="reportModalTitle">📊 MONTHLY REPORT</h2>
-        <div id="reportModalContent" style="display:flex; flex-direction:column; gap:20px; padding-right: 10px;"></div>
-        <button class="action-btn" onclick="closeModal('reportModal')" style="width:100%; margin-top: 15px;">CLOSE REPORT</button>
+    <div class="modal-card report-modal-card">
+        <div class="modal-header">
+            <h2 id="reportModalTitle" class="modal-title">Monthly Report</h2>
+            <button class="modal-close-x" onclick="closeModal('reportModal')" aria-label="Close report">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <div id="reportModalContent" class="report-modal-body"></div>
+        <button class="action-btn modal-footer-btn" onclick="closeModal('reportModal')">Close report</button>
     </div>
 </div>
 
+<!-- Tool Modal -->
 <div id="toolModal" class="modal-overlay">
     <div class="modal-card tool-modal-card">
-        <h2 id="toolModalTitle">TOOLS</h2>
+        <div class="modal-header">
+            <h2 id="toolModalTitle" class="modal-title">Tools</h2>
+            <button class="modal-close-x" onclick="closeModal('toolModal')" aria-label="Close tool">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
         <div id="toolModalContent" class="tool-modal-content"></div>
-        <button class="action-btn" onclick="closeModal('toolModal')" style="width:100%; margin-top: 15px;">CLOSE</button>
+        <button class="action-btn modal-footer-btn" onclick="closeModal('toolModal')">Close</button>
     </div>
 </div>
 
-<div id="commandModal" class="modal-overlay">
-    <div class="modal-card tool-modal-card">
-        <h2>COMMAND PALETTE</h2>
-        <input type="text" id="commandInput" placeholder="TYPE A COMMAND..." oninput="renderCommandPalette()" onkeydown="handleCommandKey(event)" style="width:100%; margin-bottom: 14px;">
-        <div id="commandResults" class="tool-modal-content"></div>
-        <button class="action-btn" onclick="closeModal('commandModal')" style="width:100%; margin-top: 15px;">CLOSE</button>
+<!-- Command Palette Modal -->
+<div id="commandModal" class="modal-overlay command-overlay">
+    <div class="modal-card command-modal-card">
+        <h2 class="sr-only">Command Palette</h2>
+        <div class="command-search-row">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="text" id="commandInput" placeholder="Search commands..." oninput="renderCommandPalette()" onkeydown="handleCommandKey(event)">
+            <kbd>Esc</kbd>
+        </div>
+        <div id="commandResults" class="tool-modal-content command-results"></div>
+        <button class="action-btn modal-footer-btn command-close-btn" onclick="closeModal('commandModal')">Close</button>
     </div>
 </div>
 
+<!-- Day Notes Modal -->
 <div id="taskNotesModal" class="modal-overlay">
-    <div class="modal-card">
-        <h2>DAY NOTES</h2>
-        <textarea id="taskNotesInput" placeholder="Add notes for this whole day..." style="width:100%; min-height: 180px; resize: vertical;"></textarea>
-        <div class="tool-actions">
-            <button class="add-btn" onclick="saveDayNote()">SAVE NOTE</button>
-            <button class="action-btn" onclick="closeModal('taskNotesModal')">CLOSE</button>
+    <div class="modal-card notes-modal-card">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                    <path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path>
+                </svg>
+                <span>Day Notes</span>
+            </h2>
+            <button class="modal-close-x" onclick="closeModal('taskNotesModal')" aria-label="Close day notes">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <textarea id="taskNotesInput" class="notes-textarea" placeholder="Add notes for this day..."></textarea>
+        <div class="tool-actions notes-actions">
+            <button class="add-btn" onclick="saveDayNote()">Save note</button>
+            <button class="action-btn" onclick="closeModal('taskNotesModal')">Close</button>
         </div>
     </div>
 </div>
 
-<script defer src="./app.js?v=17"></script>
+<script defer src="./app.js?v=20"></script>
 </body>
 </html>
