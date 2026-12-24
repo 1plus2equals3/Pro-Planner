@@ -64,7 +64,7 @@
 }
 *::-webkit-scrollbar-track { background: transparent; }
 
-html, body {
+html {
     margin: 0;
     min-height: 100vh;
     background-color: var(--bg-base);
@@ -72,6 +72,10 @@ html, body {
 }
 
 body {
+    margin: 0;
+    min-height: 100vh;
+    background: transparent;
+    color: var(--text-color);
     font-family: var(--font-sans);
     font-weight: 500;
     font-size: 14px;
@@ -129,11 +133,10 @@ kbd {
     z-index: -2;
     background-color: var(--bg-base);
     background-image:
-        radial-gradient(ellipse 65% 55% at 12% 10%, color-mix(in srgb, var(--primary) 34%, transparent) 0%, transparent 62%),
-        radial-gradient(ellipse 60% 52% at 88% 18%, rgba(56, 189, 248, 0.26) 0%, transparent 60%),
-        radial-gradient(ellipse 68% 50% at 32% 96%, rgba(168, 85, 247, 0.28) 0%, transparent 62%),
-        radial-gradient(ellipse 52% 46% at 88% 92%, color-mix(in srgb, var(--primary) 24%, transparent) 0%, transparent 60%),
-        linear-gradient(135deg, #1b2240 0%, #141830 42%, #241b3d 76%, #162238 100%);
+        radial-gradient(ellipse 68% 55% at 14% 8%, color-mix(in srgb, var(--primary) 24%, transparent) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 50% at 88% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 68% 50% at 32% 96%, rgba(139, 92, 246, 0.18) 0%, transparent 62%),
+        linear-gradient(135deg, #13182e 0%, #0e1120 46%, #181329 82%, #101829 100%);
     overflow: hidden;
     pointer-events: none;
 }
@@ -141,7 +144,7 @@ kbd {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.036) 1px, transparent 1px);
     background-size: 22px 22px;
     pointer-events: none;
 }
@@ -153,7 +156,7 @@ kbd {
     position: fixed;
     inset: 0;
     z-index: -1;
-    opacity: 0.22;
+    opacity: 0.32;
     background: radial-gradient(
         ellipse 92% 82% at 50% 26%,
         color-mix(in srgb, var(--bg-dim) 42%, transparent) 0%,
@@ -2818,11 +2821,10 @@ html[data-theme="light"] *::-webkit-scrollbar-thumb {
 
 html[data-theme="light"] .bg-container {
     background-image:
-        radial-gradient(ellipse 65% 55% at 12% 10%, color-mix(in srgb, var(--primary) 28%, transparent) 0%, transparent 62%),
-        radial-gradient(ellipse 60% 52% at 88% 18%, rgba(125, 211, 252, 0.36) 0%, transparent 60%),
-        radial-gradient(ellipse 68% 50% at 32% 96%, rgba(196, 181, 253, 0.34) 0%, transparent 62%),
-        radial-gradient(ellipse 52% 46% at 88% 92%, color-mix(in srgb, var(--primary) 22%, transparent) 0%, transparent 60%),
-        linear-gradient(135deg, #dce4fb 0%, #e6edf9 44%, #e9dff9 78%, #dcecf8 100%);
+        radial-gradient(ellipse 68% 55% at 14% 8%, color-mix(in srgb, var(--primary) 20%, transparent) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 50% at 88% 18%, rgba(125, 211, 252, 0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 68% 50% at 32% 96%, rgba(196, 181, 253, 0.24) 0%, transparent 62%),
+        linear-gradient(135deg, #e4eafb 0%, #eef2fa 46%, #efe8fa 82%, #e4f0fa 100%);
 }
 html[data-theme="light"] .bg-container::before {
     background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
