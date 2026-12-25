@@ -1568,9 +1568,10 @@ async function deleteSelectedMonth() {
         return;
     }
 
+    const dayCardLabel = datesToDelete.length === 1 ? 'day card' : 'day cards';
     const confirmed = await showAppConfirm(
         `Delete ${monthLabel}?`,
-        `This will remove ${datesToDelete.length} day card(s) from your planner.`,
+        `This will remove ${datesToDelete.length} ${dayCardLabel} from your planner.`,
         { tone: 'danger', confirmText: 'Delete month', cancelText: 'Cancel' }
     );
     if (!confirmed) return;
