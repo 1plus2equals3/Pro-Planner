@@ -62,7 +62,8 @@ const UI_ICONS = {
     checkLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>',
     warnLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>',
     bellLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>',
-    trashLg: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>'
+    trashLg: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>',
+    dragLines: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="9" x2="19" y2="9"></line><line x1="5" y1="15" x2="19" y2="15"></line></svg>'
 };
 
 let activeDialogResolver = null;
@@ -1616,7 +1617,8 @@ function createTaskElement(date, task, idx) {
             if (date < todayStr && !st.done) liClass += " missed-task";
 
             subtasksHTML += `
-                <li class="${liClass}">
+                <li class="${liClass}" data-subtask-index="${sIdx}">
+                    <button type="button" class="subtask-drag-handle" title="Drag to reorder" aria-label="Drag to reorder subtask">${UI_ICONS.dragLines}</button>
                     <div class="custom-checkbox subtask-checkbox ${st.done ? 'checked' : ''}" onclick="handleSubtaskCheck('${date}', ${idx}, ${sIdx})"></div>
                     <span class="subtask-text ${stClass}" contenteditable="${date >= todayStr}" onblur="editSubtask('${date}', ${idx}, ${sIdx}, this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}">${escapeHTML(st.text)}</span>
                     <button class="task-del" onclick="removeSubtask('${date}', ${idx}, ${sIdx})" aria-label="Delete subtask">${UI_ICONS.xSm}</button>
@@ -1693,7 +1695,108 @@ function createTaskElement(date, task, idx) {
             <button class="add-btn subtask-add-confirm" onclick="addSubtask('${date}', ${idx})">Add</button>
         </div>
     `;
+    if (hasSubtasks) initSubtaskDragReorder(li, date, idx);
     return li;
+}
+
+let activeSubtaskDragCancel = null;
+
+function initSubtaskDragReorder(parentLi, date, tIdx) {
+    const list = parentLi.querySelector('.subtask-list');
+    if (!list) return;
+
+    list.querySelectorAll('.subtask-drag-handle').forEach(handle => {
+        handle.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const item = handle.closest('.subtask-item');
+            const items = [...list.querySelectorAll('.subtask-item')];
+            if (!item || items.length < 2) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const fromIdx = Number(item.dataset.subtaskIndex);
+            const startY = e.clientY;
+            const pointerId = e.pointerId;
+            let insertAt = fromIdx;
+            let finished = false;
+
+            const prevDraggable = parentLi.draggable;
+            parentLi.draggable = false;
+            item.classList.add('is-dragging');
+            handle.classList.add('is-grabbing');
+            try { handle.setPointerCapture(pointerId); } catch (_) {}
+
+            const clearIndicators = () => {
+                items.forEach(el => el.classList.remove('drop-before', 'drop-after'));
+            };
+
+            const computeTarget = (clientY) => {
+                clearIndicators();
+                const siblings = items.filter(el => el !== item);
+                let newSlot = items.length - 1;
+                for (let i = 0; i < siblings.length; i++) {
+                    const sib = siblings[i];
+                    const rect = sib.getBoundingClientRect();
+                    const mid = rect.top + rect.height / 2;
+                    if (clientY < mid) {
+                        sib.classList.add('drop-before');
+                        newSlot = i;
+                        return newSlot;
+                    }
+                }
+                const lastSib = siblings[siblings.length - 1];
+                if (lastSib) lastSib.classList.add('drop-after');
+                return newSlot;
+            };
+
+            const onMove = (moveEvent) => {
+                if (finished || moveEvent.pointerId !== pointerId) return;
+                const dy = moveEvent.clientY - startY;
+                item.style.transform = `translateY(${dy}px)`;
+                insertAt = computeTarget(moveEvent.clientY);
+            };
+
+            const finish = (commit) => {
+                if (finished) return;
+                finished = true;
+                activeSubtaskDragCancel = null;
+                clearIndicators();
+                item.classList.remove('is-dragging');
+                handle.classList.remove('is-grabbing');
+                item.style.transform = '';
+                parentLi.draggable = prevDraggable;
+                try { handle.releasePointerCapture(pointerId); } catch (_) {}
+                handle.removeEventListener('pointermove', onMove);
+                handle.removeEventListener('pointerup', onUp);
+                handle.removeEventListener('pointercancel', onCancel);
+
+                if (commit && Number.isFinite(fromIdx) && Number.isFinite(insertAt) && insertAt !== fromIdx) {
+                    const subtasks = dailyData[date]?.[tIdx]?.subtasks;
+                    if (Array.isArray(subtasks) && fromIdx >= 0 && fromIdx < subtasks.length) {
+                        const [moved] = subtasks.splice(fromIdx, 1);
+                        subtasks.splice(Math.max(0, Math.min(insertAt, subtasks.length)), 0, moved);
+                        save();
+                        updateTaskElement(date, tIdx);
+                    }
+                }
+            };
+
+            const onUp = (upEvent) => {
+                if (upEvent.pointerId !== pointerId) return;
+                finish(true);
+            };
+            const onCancel = (cancelEvent) => {
+                if (cancelEvent.pointerId !== pointerId) return;
+                finish(false);
+            };
+
+            activeSubtaskDragCancel = () => finish(false);
+            handle.addEventListener('pointermove', onMove);
+            handle.addEventListener('pointerup', onUp);
+            handle.addEventListener('pointercancel', onCancel);
+        });
+    });
 }
 
 function renderTask(date, task, idx) {
@@ -3001,6 +3104,7 @@ document.addEventListener('keydown', function(event) {
         const inp = document.getElementById(`in-${todayStr}`); if (inp) inp.focus();
     }
     if (event.key === 'Escape') {
+        if (typeof activeSubtaskDragCancel === 'function') { activeSubtaskDragCancel(); return; }
         if (activeDialogResolver) { resolveAppDialog(false); return; }
         document.querySelectorAll('.modal-overlay').forEach(m => { if(m.classList.contains('show')) closeModal(m.id); });
     }

@@ -451,49 +451,65 @@ button.add-btn:active { transform: translateY(0) scale(0.98); }
    =========================== */
 .toast-region {
     position: fixed;
-    left: 50%;
-    top: 72px;
-    transform: translateX(-50%);
+    right: 18px;
+    bottom: 18px;
+    left: auto;
+    top: auto;
+    transform: none;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     gap: 8px;
-    width: min(380px, calc(100vw - 28px));
+    width: min(288px, calc(100vw - 36px));
     z-index: 10020;
     pointer-events: none;
 }
 .toast {
     width: 100%;
-    text-align: center;
-    padding: 12px 14px;
-    border-radius: var(--radius-md);
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 10px;
     background: var(--surface-2);
     border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
     font-weight: 500;
-    animation: toastIn 0.22s var(--ease-out);
+    animation: toastIn 0.2s var(--ease-out);
     pointer-events: auto;
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .toast strong {
     display: block;
     color: var(--primary);
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     font-weight: 600;
-    margin-bottom: 2px;
+    letter-spacing: 0.02em;
+    margin-bottom: 1px;
 }
+.toast.undo-toast {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 1px;
+}
+.toast.undo-toast strong { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+.toast.undo-toast span { grid-column: 1; grid-row: 2; }
 .toast button {
-    margin-top: 8px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
     border: 1px solid transparent;
     background: var(--primary);
     color: var(--bg-base);
     border-radius: 6px;
-    padding: 5px 11px;
-    font-size: 0.72rem;
+    padding: 5px 10px;
+    font-size: 0.68rem;
     font-weight: 600;
     cursor: pointer;
+    flex-shrink: 0;
     transition: filter 0.15s ease;
 }
 .toast button:hover { filter: brightness(1.08); }
@@ -1354,8 +1370,9 @@ li.missed-task .task-clock-icon.has-time {
     overflow: visible;
 }
 .subtask-item {
+    position: relative;
     background: transparent;
-    padding: 4px 6px;
+    padding: 4px 6px 4px 2px;
     margin-bottom: 2px;
     border: none;
     border-radius: 6px;
@@ -1363,8 +1380,60 @@ li.missed-task .task-clock-icon.has-time {
     color: var(--text-secondary);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
 }
+.subtask-drag-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: var(--text-muted);
+    opacity: 0.45;
+    cursor: grab;
+    flex-shrink: 0;
+    touch-action: none;
+    user-select: none;
+    transition: opacity 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+.subtask-item:hover .subtask-drag-handle,
+.subtask-drag-handle:focus-visible {
+    opacity: 0.92;
+    color: var(--text-secondary);
+}
+.subtask-drag-handle:hover {
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.06);
+}
+.subtask-drag-handle.is-grabbing {
+    cursor: grabbing;
+    opacity: 1;
+    color: var(--primary);
+}
+.subtask-item.is-dragging {
+    z-index: 25;
+    background: var(--surface-3-hover);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36), 0 0 0 1px color-mix(in srgb, var(--primary) 34%, var(--border-strong));
+    opacity: 0.96;
+    transition: none;
+}
+.subtask-item.drop-before::before,
+.subtask-item.drop-after::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--primary);
+    pointer-events: none;
+}
+.subtask-item.drop-before::before { top: -2px; }
+.subtask-item.drop-after::after { bottom: -2px; }
 .subtask-item:hover {
     background: rgba(255, 255, 255, 0.04);
     border-color: transparent;
@@ -2721,6 +2790,11 @@ html[data-theme="light"] .app-dialog-card.tone-info .dialog-icon-ring {
     .task-row-actions .task-del {
         opacity: 0.65;
     }
+    .subtask-drag-handle {
+        width: 22px;
+        height: 24px;
+        opacity: 0.72;
+    }
     .bottom-goals {
         flex-direction: column;
         padding: 12px 16px 48px;
@@ -2757,12 +2831,13 @@ html[data-theme="light"] .app-dialog-card.tone-info .dialog-icon-ring {
     }
     .timer-display { font-size: 3.8rem; }
     .toast-region {
-        left: 50%;
-        top: 14px;
-        right: auto;
-        bottom: auto;
-        transform: translateX(-50%);
-        width: calc(100vw - 28px);
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        top: auto;
+        transform: none;
+        width: auto;
+        align-items: stretch;
     }
     .toast { width: 100%; }
     .metric-grid,
@@ -3089,6 +3164,13 @@ html[data-theme="light"] .subtask-list {
 }
 html[data-theme="light"] .subtask-item:hover {
     background: rgba(15, 23, 42, 0.04);
+}
+html[data-theme="light"] .subtask-drag-handle:hover {
+    background: rgba(15, 23, 42, 0.06);
+}
+html[data-theme="light"] .subtask-item.is-dragging {
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14), 0 0 0 1px color-mix(in srgb, var(--primary) 42%, rgba(15, 23, 42, 0.12));
 }
 html[data-theme="light"] .subtask-input {
     border-color: rgba(15, 23, 42, 0.18) !important;
