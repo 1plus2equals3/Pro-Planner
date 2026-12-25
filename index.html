@@ -12,12 +12,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#0c0d11">
+    <meta name="theme-color" content="#f4f5f7">
 
     <title>PLANNER</title>
 
     <script>
-        if (localStorage.getItem('vibeColorMode') === 'light') {
+        if (localStorage.getItem('vibeColorMode') !== 'dark') {
             document.documentElement.setAttribute('data-theme', 'light');
         }
     </script>
@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./style.css?v=20">
+    <link rel="stylesheet" href="./style.css?v=21">
 
     <script defer src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
@@ -187,7 +187,7 @@
             </div>
         </div>
 
-        <button class="action-btn icon-only-btn theme-toggle-btn draggable-nav" id="nav-theme" type="button" draggable="true" onclick="toggleColorMode()" title="Switch to light mode" aria-label="Switch to light mode" aria-pressed="false">
+        <button class="action-btn icon-only-btn theme-toggle-btn draggable-nav" id="nav-theme" type="button" draggable="true" onclick="toggleColorMode()" title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="true">
             <svg class="theme-icon-sun" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4"></circle>
                 <path d="M12 2v2"></path><path d="M12 20v2"></path>
@@ -653,6 +653,6 @@
     </div>
 </div>
 
-<script defer src="./app.js?v=20"></script>
+<script defer src="./app.js?v=21"></script>
 </body>
 </html>

@@ -451,16 +451,20 @@ button.add-btn:active { transform: translateY(0) scale(0.98); }
    =========================== */
 .toast-region {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    left: 50%;
+    top: 72px;
+    transform: translateX(-50%);
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
-    z-index: 10000;
+    width: min(380px, calc(100vw - 28px));
+    z-index: 10020;
     pointer-events: none;
 }
 .toast {
-    width: min(350px, calc(100vw - 40px));
+    width: 100%;
+    text-align: center;
     padding: 12px 14px;
     border-radius: var(--radius-md);
     background: var(--surface-2);
@@ -2430,6 +2434,114 @@ input[type="range"] {
     backdrop-filter: blur(8px) !important;
     z-index: 9997 !important;
 }
+.app-dialog-overlay {
+    background: rgba(0, 0, 0, 0.64) !important;
+    backdrop-filter: blur(8px) !important;
+    z-index: 10050 !important;
+}
+.app-dialog-card {
+    max-width: 400px;
+    align-items: center;
+    text-align: center;
+    padding: 26px 26px 22px;
+}
+.dialog-icon-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    background: var(--primary-soft);
+    border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+    color: var(--primary);
+}
+.app-dialog-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+    border: none;
+    padding: 0;
+}
+.app-dialog-message {
+    margin: 0 0 22px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    font-weight: 400;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.app-dialog-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+.app-dialog-actions > button {
+    flex: 1;
+    padding: 10px 16px !important;
+    font-size: 0.82rem !important;
+    border-radius: var(--radius-sm) !important;
+}
+.app-dialog-card.tone-success {
+    border-color: color-mix(in srgb, var(--done-green) 42%, var(--border)) !important;
+}
+.app-dialog-card.tone-success .dialog-icon-ring {
+    background: color-mix(in srgb, var(--done-green) 14%, transparent);
+    border-color: color-mix(in srgb, var(--done-green) 32%, transparent);
+    color: var(--done-green);
+}
+.app-dialog-card.tone-success h2 { color: var(--done-green); }
+.app-dialog-card.tone-success .app-dialog-confirm {
+    background: var(--done-green);
+    color: var(--bg-base);
+}
+.app-dialog-card.tone-warn {
+    border-color: color-mix(in srgb, var(--med) 40%, var(--border)) !important;
+}
+.app-dialog-card.tone-warn .dialog-icon-ring {
+    background: color-mix(in srgb, var(--med) 14%, transparent);
+    border-color: color-mix(in srgb, var(--med) 32%, transparent);
+    color: var(--med);
+}
+.app-dialog-card.tone-warn h2 { color: var(--med); }
+.app-dialog-card.tone-warn .app-dialog-confirm {
+    background: var(--med);
+    color: var(--bg-base);
+}
+.app-dialog-card.tone-danger,
+.app-dialog-card.tone-error {
+    border-color: color-mix(in srgb, var(--high) 42%, var(--border)) !important;
+}
+.app-dialog-card.tone-danger .dialog-icon-ring,
+.app-dialog-card.tone-error .dialog-icon-ring {
+    background: color-mix(in srgb, var(--high) 14%, transparent);
+    border-color: color-mix(in srgb, var(--high) 32%, transparent);
+    color: var(--high);
+}
+.app-dialog-card.tone-danger h2,
+.app-dialog-card.tone-error h2 { color: var(--high); }
+.app-dialog-card.tone-danger .app-dialog-confirm,
+.app-dialog-card.tone-error .app-dialog-confirm {
+    background: var(--high);
+    color: var(--bg-base);
+}
+html[data-theme="light"] .app-dialog-overlay {
+    background: rgba(15, 23, 42, 0.38) !important;
+}
+html[data-theme="light"] .app-dialog-card.tone-info h2 {
+    color: color-mix(in srgb, var(--primary) 62%, #111827);
+}
+html[data-theme="light"] .app-dialog-card.tone-info .dialog-icon-ring {
+    color: color-mix(in srgb, var(--primary) 65%, #111827);
+}
+.app-dialog-card.tone-info {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border)) !important;
+}
+.app-dialog-card.tone-info h2 { color: color-mix(in srgb, var(--primary) 88%, var(--text-color)); }
 .celeb-card {
     border-color: color-mix(in srgb, var(--done-green) 42%, rgba(255, 255, 255, 0.1)) !important;
     align-items: center;
@@ -2645,9 +2757,12 @@ input[type="range"] {
     }
     .timer-display { font-size: 3.8rem; }
     .toast-region {
-        left: 14px;
-        right: 14px;
-        bottom: 14px;
+        left: 50%;
+        top: 14px;
+        right: auto;
+        bottom: auto;
+        transform: translateX(-50%);
+        width: calc(100vw - 28px);
     }
     .toast { width: 100%; }
     .metric-grid,

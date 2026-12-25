@@ -57,8 +57,100 @@ const UI_ICONS = {
     trophyLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>',
     targetLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>',
     folder: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>',
-    alertCircle: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>'
+    alertCircle: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>',
+    infoLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>',
+    checkLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>',
+    warnLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>',
+    bellLg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>',
+    trashLg: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>'
 };
+
+let activeDialogResolver = null;
+
+function resolveAppDialog(result) {
+    const modal = document.getElementById('appDialogModal');
+    const resolver = activeDialogResolver;
+    activeDialogResolver = null;
+    if (modal) {
+        modal.classList.remove('show');
+        setTimeout(() => { modal.style.display = 'none'; }, 220);
+    }
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        setTimeout(() => { try { lastFocusedElement.focus(); } catch (_) {} }, 40);
+    }
+    if (typeof resolver === 'function') resolver(Boolean(result));
+}
+
+function showAppDialog({ title = 'Notice', message = '', tone = 'info', icon = null, confirmText = 'OK', cancelText = 'Cancel', showCancel = false } = {}) {
+    if (activeDialogResolver) resolveAppDialog(false);
+    let modal = document.getElementById('appDialogModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'appDialogModal';
+        modal.className = 'modal-overlay app-dialog-overlay';
+        modal.innerHTML = `
+            <div class="modal-card app-dialog-card" id="appDialogCard" role="alertdialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMessage">
+                <div class="dialog-icon-ring" id="appDialogIcon"></div>
+                <h2 id="appDialogTitle"></h2>
+                <p id="appDialogMessage" class="app-dialog-message"></p>
+                <div class="app-dialog-actions">
+                    <button class="action-btn" id="appDialogCancelBtn" type="button"></button>
+                    <button class="add-btn app-dialog-confirm" id="appDialogConfirmBtn" type="button"></button>
+                </div>
+            </div>
+        `;
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal && !document.getElementById('appDialogCancelBtn').classList.contains('hidden')) {
+                resolveAppDialog(false);
+            } else if (event.target === modal) {
+                resolveAppDialog(true);
+            }
+        });
+        document.body.appendChild(modal);
+    }
+    const card = document.getElementById('appDialogCard');
+    const iconEl = document.getElementById('appDialogIcon');
+    const titleEl = document.getElementById('appDialogTitle');
+    const msgEl = document.getElementById('appDialogMessage');
+    const cancelBtn = document.getElementById('appDialogCancelBtn');
+    const confirmBtn = document.getElementById('appDialogConfirmBtn');
+
+    card.className = `modal-card app-dialog-card tone-${tone}`;
+    const defaultIcons = {
+        info: UI_ICONS.infoLg,
+        success: UI_ICONS.checkLg,
+        warn: UI_ICONS.warnLg,
+        danger: UI_ICONS.trashLg,
+        error: UI_ICONS.warnLg
+    };
+    iconEl.innerHTML = icon || defaultIcons[tone] || UI_ICONS.infoLg;
+    titleEl.innerText = title;
+    msgEl.innerText = message;
+    cancelBtn.innerText = cancelText;
+    cancelBtn.classList.toggle('hidden', !showCancel);
+    confirmBtn.innerText = confirmText;
+
+    cancelBtn.onclick = () => resolveAppDialog(false);
+    confirmBtn.onclick = () => resolveAppDialog(true);
+
+    lastFocusedElement = document.activeElement;
+    modal.style.display = 'flex';
+    void modal.offsetWidth;
+    modal.classList.add('show');
+    setTimeout(() => confirmBtn.focus(), 40);
+
+    return new Promise((resolve) => {
+        activeDialogResolver = resolve;
+    });
+}
+
+function showAppAlert(title, message, tone = 'info', confirmText = 'OK', icon = null) {
+    return showAppDialog({ title, message, tone, icon, confirmText, showCancel: false });
+}
+
+function showAppConfirm(title, message, { tone = 'danger', confirmText = 'Confirm', cancelText = 'Cancel', icon = null } = {}) {
+    return showAppDialog({ title, message, tone, icon, confirmText, cancelText, showCancel: true });
+}
 
 function stripHabitPrefix(text) {
     return String(text ?? '').replace(/^🔄\s*/, '');
@@ -325,18 +417,18 @@ if (auth) auth.onAuthStateChanged(async (user) => {
 
 function toggleAuth() {
     if (!auth || !provider) {
-        alert("Cloud sync is unavailable offline. Your planner still works locally.");
+        showAppAlert('Cloud Sync Unavailable', 'Cloud sync is unavailable offline. Your planner still works locally.', 'warn');
         return;
     }
     if (window.location.protocol === 'file:') {
-        alert("⚠️ GOOGLE LOGIN ERROR! ⚠️\n\nGoogle Login 'file://' wale link par kaam nahi karta hai.\nUpload to Netlify/Vercel or use VS Code Live Server.");
+        showAppAlert('Google Login Error', "Google Login doesn't work on 'file://' links. Open it on GitHub Pages, Netlify, Vercel, or Live Server.", 'error');
         return;
     }
     if (currentUser) {
-        auth.signOut().then(() => alert("Logged out! Sync paused."));
+        auth.signOut().then(() => showAppAlert('Logged Out', 'Cloud sync is now paused.', 'info'));
     } else {
         auth.signInWithPopup(provider).catch(error => {
-            alert("LOGIN BLOCKED: " + error.message);
+            showAppAlert('Login Blocked', error.message, 'error');
         });
     }
 }
@@ -504,6 +596,7 @@ function renderApp(fromSync = false) {
 
     scrollToToday(true); 
     initBackground();
+    hydrateTimerAndReminders();
     // Check after every render, including a remote-sync render. The
     // in-memory date guard prevents duplicate popups during this app session.
     setTimeout(checkUpcomingExamNotification, fromSync ? 100 : 2000);
@@ -659,13 +752,28 @@ window.onclick = function(event) {
     }
 }
 
+let sharedAudioCtx = null;
+function ensureAudioUnlocked() {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+            sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+            sharedAudioCtx.resume().catch(() => {});
+        }
+        return sharedAudioCtx;
+    } catch (_) {
+        return null;
+    }
+}
+
 function playAlarm(overrideType = null) {
     if (!settings.soundEnabled && overrideType === null) return;
     try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        setTimeout(() => {
-            if (ctx.state !== 'closed') ctx.close().catch(() => {});
-        }, 6000);
+        const ctx = ensureAudioUnlocked();
+        if (!ctx) return;
         const type = overrideType || settings.soundType;
 
         if (type === 'classic') {
@@ -724,26 +832,91 @@ function playAlarm(overrideType = null) {
 function testSound() { playAlarm(document.getElementById('soundTypeSelect').value); }
 
 function requestNotificationPermission() {
-    if ("Notification" in window && Notification.permission !== "granted" && Notification.permission !== "denied") {
-        Notification.requestPermission();
+    if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
     }
 }
 
-function showNotification(title, msg) {
-    if (settings.notificationsEnabled && "Notification" in window && Notification.permission === "granted") {
-        new Notification(title, { body: msg });
+function postToServiceWorker(payload) {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready
+        .then(reg => {
+            const worker = reg.active || navigator.serviceWorker.controller;
+            if (worker) worker.postMessage(payload);
+        })
+        .catch(() => {});
+}
+
+function sendSystemNotification(title, msg, tag = 'pro-planner-timer') {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const options = {
+        body: msg,
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag,
+        renotify: true,
+        requireInteraction: true,
+        vibrate: [280, 120, 280, 120, 420],
+        data: { url: './index.html?app=new', tag }
+    };
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready
+            .then(reg => reg.showNotification(title, options))
+            .catch(() => {
+                try { new Notification(title, options); } catch (_) {}
+            });
     } else {
-        notifyUser(title, msg);
+        try { new Notification(title, options); } catch (_) {}
     }
+}
+
+function showNotification(title, msg, tag = 'pro-planner-timer', tone = 'info', icon = UI_ICONS.bellLg) {
+    // Always display inside the app right in the center.
+    showAppAlert(title, msg, tone, 'Got it', icon);
+    // Also send OS/Service Worker notification so it alerts when minimized/backgrounded.
+    if (settings.notificationsEnabled || document.hidden) {
+        sendSystemNotification(title, msg, tag);
+    }
+}
+
+const REMINDERS_KEY = 'vibeCustomReminders';
+function getStoredReminders() {
+    return safeArray(safeReadJSON(REMINDERS_KEY, [])).filter(r => r && Number.isFinite(Number(r.triggerAt)));
+}
+function saveStoredReminders(list) {
+    try { localStorage.setItem(REMINDERS_KEY, JSON.stringify(list)); } catch (_) {}
 }
 
 function setCustomReminder() {
-    const msg = document.getElementById('customRemMsg').value;
-    const mins = parseInt(document.getElementById('customRemTime').value);
-    if(!msg || !mins || mins <= 0) { alert("Please enter a valid message and time."); return; }
-    setTimeout(() => { playAlarm(); showNotification("🔔 REMINDER", toTitleCase(msg)); }, mins * 60 * 1000);
-    document.getElementById('customRemMsg').value = ''; document.getElementById('customRemTime').value = '';
-    alert(`Reminder set for ${mins} minute(s) from now!`);
+    const msg = document.getElementById('customRemMsg').value.trim();
+    const mins = parseInt(document.getElementById('customRemTime').value, 10);
+    if (!msg || !mins || mins <= 0) {
+        showAppAlert('Invalid Reminder', 'Please enter a valid message and duration in minutes.', 'warn');
+        return;
+    }
+    ensureAudioUnlocked();
+    if (settings.notificationsEnabled) requestNotificationPermission();
+
+    const reminder = {
+        id: Date.now(),
+        msg: toTitleCase(msg),
+        triggerAt: Date.now() + mins * 60 * 1000
+    };
+    const list = getStoredReminders();
+    list.push(reminder);
+    saveStoredReminders(list);
+    startBackgroundTicker();
+    postToServiceWorker({
+        type: 'SCHEDULE_REMINDER',
+        id: reminder.id,
+        triggerAt: reminder.triggerAt,
+        title: 'Reminder',
+        body: reminder.msg
+    });
+
+    document.getElementById('customRemMsg').value = '';
+    document.getElementById('customRemTime').value = '';
+    showAppAlert('Reminder Set', `"${reminder.msg}" will ring in ${mins} minute(s).`, 'success', 'Got it', UI_ICONS.bellLg);
 }
 
 function openModal(id) {
@@ -778,7 +951,7 @@ function toggleSettingsCheck(inputId) {
 }
 
 function applyColorMode(mode) {
-    const resolved = mode === 'light' ? 'light' : 'dark';
+    const resolved = mode === 'dark' ? 'dark' : 'light';
     const isLight = resolved === 'light';
     if (isLight) document.documentElement.setAttribute('data-theme', 'light');
     else document.documentElement.removeAttribute('data-theme');
@@ -802,7 +975,7 @@ function toggleColorMode() {
 }
 
 function applySettings() {
-    applyColorMode(localStorage.getItem('vibeColorMode') || 'dark');
+    applyColorMode(localStorage.getItem('vibeColorMode') || 'light');
     document.documentElement.style.setProperty('--primary', settings.theme);
     document.documentElement.style.setProperty('--bg-dim', `rgba(0,0,0,${settings.dim})`);
     
@@ -835,7 +1008,7 @@ function applySettings() {
     document.getElementById('btnWork').innerText = `Work (${settings.workTime || 25}m)`;
     document.getElementById('btnBreak').innerText = `Break (${settings.breakTime || 5}m)`;
     
-    if (!isRunning) setTimerMode(currentMode);
+    if (!isRunning) setTimerMode(currentMode, false);
 }
 
 function setThemeColor(color, element) {
@@ -871,7 +1044,7 @@ function saveSettings() {
 
     document.getElementById('btnWork').innerText = `Work (${settings.workTime}m)`;
     document.getElementById('btnBreak').innerText = `Break (${settings.breakTime}m)`;
-    if(!isRunning) setTimerMode(currentMode);
+    if(!isRunning) setTimerMode(currentMode, false);
 }
 
 let bgInterval;
@@ -884,42 +1057,262 @@ function initBackground() {
     if (bgContainer) bgContainer.innerHTML = '';
 }
 
-let timerInterval; let timeLeft = 25 * 60; let isRunning = false; let currentMode = 'work';
+const TIMER_STATE_KEY = 'vibeTimerState';
+let timerInterval = null;
+let timerWorker = null;
+let timerEndTime = null;
+let timeLeft = 25 * 60;
+let isRunning = false;
+let currentMode = 'work';
+let alarmListenersReady = false;
 
-function updateTimerDisplay() {
-    const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
-    const s = (timeLeft % 60).toString().padStart(2, '0');
-    const timeString = `${m}:${s}`;
-    document.getElementById('timerDisplay').innerText = timeString;
-    if(isRunning) { document.title = `(${timeString}) PLANNER`; } else { document.title = `PLANNER`; }
+function persistTimerState() {
+    try {
+        localStorage.setItem(TIMER_STATE_KEY, JSON.stringify({
+            isRunning,
+            mode: currentMode,
+            endTime: isRunning ? timerEndTime : null,
+            remainingSecs: timeLeft,
+            durationSecs: (currentMode === 'work' ? (settings.workTime || 25) : (settings.breakTime || 5)) * 60
+        }));
+    } catch (_) {}
 }
 
-function setTimerMode(mode) {
-    if(isRunning) toggleTimer(); 
+function updateTimerDisplay() {
+    const safeSecs = Math.max(0, Math.round(timeLeft));
+    const m = Math.floor(safeSecs / 60).toString().padStart(2, '0');
+    const s = (safeSecs % 60).toString().padStart(2, '0');
+    const timeString = `${m}:${s}`;
+    const display = document.getElementById('timerDisplay');
+    if (display) display.innerText = timeString;
+    if (isRunning) document.title = `(${timeString}) PLANNER`;
+    else document.title = `PLANNER`;
+}
+
+function stopBackgroundTicker() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+    if (timerWorker) {
+        try { timerWorker.terminate(); } catch (_) {}
+        timerWorker = null;
+    }
+}
+
+function startBackgroundTicker() {
+    const hasReminders = getStoredReminders().length > 0;
+    if (!isRunning && !hasReminders) {
+        stopBackgroundTicker();
+        return;
+    }
+    if (timerWorker || timerInterval) return;
+
+    // Web Worker ticker resists Chrome/Edge background-tab interval throttling.
+    if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined') {
+        try {
+            const workerSrc = 'setInterval(() => postMessage(Date.now()), 500);';
+            const blobUrl = URL.createObjectURL(new Blob([workerSrc], { type: 'application/javascript' }));
+            timerWorker = new Worker(blobUrl);
+            URL.revokeObjectURL(blobUrl);
+            timerWorker.onmessage = () => checkScheduledAlarms();
+            return;
+        } catch (_) {
+            timerWorker = null;
+        }
+    }
+    timerInterval = setInterval(() => checkScheduledAlarms(), 500);
+}
+
+function completeRunningTimer(finishedLateMs = 0) {
+    const finishedMode = currentMode;
+    isRunning = false;
+    timerEndTime = null;
+    const btn = document.getElementById('btnTimerStart');
+    if (btn) btn.innerText = 'Start';
+    postToServiceWorker({ type: 'CANCEL_TIMER', tag: 'pro-planner-timer' });
+
+    const nextMode = finishedMode === 'work' ? 'break' : 'work';
+    currentMode = nextMode;
+    const btnWork = document.getElementById('btnWork');
+    const btnBreak = document.getElementById('btnBreak');
+    if (btnWork) btnWork.classList.toggle('active', nextMode === 'work');
+    if (btnBreak) btnBreak.classList.toggle('active', nextMode === 'break');
+    timeLeft = (nextMode === 'work' ? (settings.workTime || 25) : (settings.breakTime || 5)) * 60;
+    persistTimerState();
+    updateTimerDisplay();
+    if (getStoredReminders().length === 0) stopBackgroundTicker();
+
+    runConfetti({ particleCount: 150, spread: 80, zIndex: 10060 });
+    playAlarm();
+    let msg = finishedMode === 'work' ? settings.workMsg : settings.breakMsg;
+    if (finishedLateMs > 10000) {
+        const minsAgo = Math.max(1, Math.round(finishedLateMs / 60000));
+        msg = `${msg}\n(Finished ~${minsAgo} min ago while you were away.)`;
+    }
+    if (finishedMode === 'work') logFocusSession(settings.workTime || 25);
+    showNotification(
+        finishedMode === 'work' ? 'Timer finished' : 'Break over',
+        msg,
+        'pro-planner-timer',
+        finishedMode === 'work' ? 'success' : 'info',
+        UI_ICONS.bellLg
+    );
+}
+
+function checkDueReminders() {
+    const list = getStoredReminders();
+    if (list.length === 0) return;
+    const now = Date.now();
+    const due = [];
+    const pending = [];
+    list.forEach(item => {
+        if (now >= Number(item.triggerAt)) due.push(item);
+        else pending.push(item);
+    });
+    if (due.length === 0) return;
+
+    saveStoredReminders(pending);
+    due.forEach(rem => {
+        postToServiceWorker({ type: 'CANCEL_REMINDER', id: rem.id });
+        playAlarm();
+        const lateMs = now - Number(rem.triggerAt);
+        const body = lateMs > 15000
+            ? `${rem.msg}\n(Scheduled while you were away.)`
+            : rem.msg;
+        showNotification('Reminder', body, `pro-planner-rem-${rem.id}`, 'warn', UI_ICONS.bellLg);
+    });
+    if (!isRunning && pending.length === 0) stopBackgroundTicker();
+}
+
+function checkScheduledAlarms() {
+    if (isRunning && timerEndTime) {
+        const remainingMs = timerEndTime - Date.now();
+        if (remainingMs <= 0) {
+            completeRunningTimer(-remainingMs);
+        } else {
+            const secs = Math.ceil(remainingMs / 1000);
+            if (secs !== timeLeft) {
+                timeLeft = secs;
+                updateTimerDisplay();
+            }
+        }
+    }
+    checkDueReminders();
+}
+
+function hydrateTimerAndReminders() {
+    if (!alarmListenersReady) {
+        alarmListenersReady = true;
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkScheduledAlarms();
+        });
+        window.addEventListener('focus', () => checkScheduledAlarms());
+        window.addEventListener('pageshow', () => checkScheduledAlarms());
+    }
+
+    const saved = safeObject(safeReadJSON(TIMER_STATE_KEY, null));
+    if (saved && (saved.mode === 'work' || saved.mode === 'break')) {
+        currentMode = saved.mode;
+        const btnWork = document.getElementById('btnWork');
+        const btnBreak = document.getElementById('btnBreak');
+        if (btnWork) btnWork.classList.toggle('active', currentMode === 'work');
+        if (btnBreak) btnBreak.classList.toggle('active', currentMode === 'break');
+        const btn = document.getElementById('btnTimerStart');
+
+        if (saved.isRunning && Number.isFinite(Number(saved.endTime))) {
+            isRunning = true;
+            timerEndTime = Number(saved.endTime);
+            const remainingMs = timerEndTime - Date.now();
+            if (remainingMs <= 0) {
+                completeRunningTimer(-remainingMs);
+            } else {
+                timeLeft = Math.ceil(remainingMs / 1000);
+                if (btn) btn.innerText = 'Pause';
+                updateTimerDisplay();
+                startBackgroundTicker();
+                postToServiceWorker({
+                    type: 'SCHEDULE_TIMER',
+                    tag: 'pro-planner-timer',
+                    triggerAt: timerEndTime,
+                    title: currentMode === 'work' ? 'Timer finished' : 'Break over',
+                    body: currentMode === 'work' ? settings.workMsg : settings.breakMsg
+                });
+            }
+        } else {
+            isRunning = false;
+            timerEndTime = null;
+            timeLeft = clampNumber(saved.remainingSecs, 1, 7200, (currentMode === 'work' ? (settings.workTime || 25) : (settings.breakTime || 5)) * 60);
+            if (btn) btn.innerText = 'Start';
+            updateTimerDisplay();
+        }
+    }
+
+    const reminders = getStoredReminders();
+    if (reminders.length > 0) {
+        checkDueReminders();
+        const stillPending = getStoredReminders();
+        stillPending.forEach(rem => {
+            postToServiceWorker({
+                type: 'SCHEDULE_REMINDER',
+                id: rem.id,
+                triggerAt: rem.triggerAt,
+                title: 'Reminder',
+                body: rem.msg
+            });
+        });
+        if (stillPending.length > 0) startBackgroundTicker();
+    }
+}
+
+function setTimerMode(mode, persist = true) {
+    if (isRunning && persist) {
+        isRunning = false;
+        timerEndTime = null;
+        postToServiceWorker({ type: 'CANCEL_TIMER', tag: 'pro-planner-timer' });
+        const btn = document.getElementById('btnTimerStart');
+        if (btn) btn.innerText = 'Start';
+    }
     currentMode = mode;
     document.getElementById('btnWork').classList.toggle('active', mode === 'work');
     document.getElementById('btnBreak').classList.toggle('active', mode === 'break');
     let wTime = settings.workTime || 25; let bTime = settings.breakTime || 5;
-    timeLeft = mode === 'work' ? wTime * 60 : bTime * 60; updateTimerDisplay();
+    timeLeft = mode === 'work' ? wTime * 60 : bTime * 60;
+    if (persist) persistTimerState();
+    updateTimerDisplay();
+    if (persist && getStoredReminders().length === 0) stopBackgroundTicker();
 }
 
 function toggleTimer() {
     const btn = document.getElementById('btnTimerStart');
     if (isRunning) {
-        clearInterval(timerInterval); isRunning = false; btn.innerText = "Start"; updateTimerDisplay();
+        timeLeft = timerEndTime ? Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000)) : timeLeft;
+        isRunning = false;
+        timerEndTime = null;
+        if (btn) btn.innerText = 'Start';
+        postToServiceWorker({ type: 'CANCEL_TIMER', tag: 'pro-planner-timer' });
+        persistTimerState();
+        updateTimerDisplay();
+        if (getStoredReminders().length === 0) stopBackgroundTicker();
     } else {
-        isRunning = true; btn.innerText = "Pause";
-        timerInterval = setInterval(() => {
-            timeLeft--; updateTimerDisplay();
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval); isRunning = false; btn.innerText = "Start";
-                runConfetti({ particleCount: 150, spread: 80 }); playAlarm();
-                let msg = currentMode === 'work' ? settings.workMsg : settings.breakMsg;
-                if (currentMode === 'work') logFocusSession(settings.workTime || 25);
-                showNotification("Timer finished", msg);
-                setTimerMode(currentMode === 'work' ? 'break' : 'work');
-            }
-        }, 1000);
+        ensureAudioUnlocked();
+        if (settings.notificationsEnabled) requestNotificationPermission();
+        if (timeLeft <= 0) {
+            timeLeft = (currentMode === 'work' ? (settings.workTime || 25) : (settings.breakTime || 5)) * 60;
+        }
+        isRunning = true;
+        timerEndTime = Date.now() + timeLeft * 1000;
+        if (btn) btn.innerText = 'Pause';
+        persistTimerState();
+        updateTimerDisplay();
+        startBackgroundTicker();
+        postToServiceWorker({
+            type: 'SCHEDULE_TIMER',
+            tag: 'pro-planner-timer',
+            triggerAt: timerEndTime,
+            title: currentMode === 'work' ? 'Timer finished' : 'Break over',
+            body: currentMode === 'work' ? settings.workMsg : settings.breakMsg
+        });
     }
 }
 
@@ -1138,7 +1531,7 @@ function createDay(instant = false) {
 
 function createMonth() {
     const monthVal = document.getElementById('monthPicker').value; 
-    if (!monthVal) { alert("Please select a month first!"); return; }
+    if (!monthVal) { showAppAlert('Select a Month', 'Please select a month first.', 'warn'); return; }
     const [year, month] = monthVal.split('-'); const daysInMonth = new Date(year, month, 0).getDate(); let changed = false;
     for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${year}-${month}-${day.toString().padStart(2, '0')}`;
@@ -1158,12 +1551,12 @@ function createMonth() {
             if(card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }, 100);
         runConfetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } }); 
-    } else { alert("All days for this month are already in your planner!"); }
+    } else { showAppAlert('Already Added', 'All days for this month are already in your planner.', 'info'); }
 }
 
-function deleteSelectedMonth() {
+async function deleteSelectedMonth() {
     const monthVal = document.getElementById('monthPicker').value;
-    if (!monthVal) { alert("Please select a month first!"); return; }
+    if (!monthVal) { showAppAlert('Select a Month', 'Please select a month first.', 'warn'); return; }
 
     const [year, month] = monthVal.split('-').map(Number);
     const monthPrefix = `${year}-${String(month).padStart(2, '0')}`;
@@ -1171,11 +1564,16 @@ function deleteSelectedMonth() {
     const datesToDelete = Object.keys(dailyData).filter(date => date.startsWith(`${monthPrefix}-`));
 
     if (!datesToDelete.length) {
-        alert(`No days found for ${monthLabel}.`);
+        showAppAlert('Nothing to Delete', `No days found for ${monthLabel}.`, 'info');
         return;
     }
 
-    if (!confirm(`Delete ${monthLabel} from your planner? This will remove ${datesToDelete.length} day card(s).`)) return;
+    const confirmed = await showAppConfirm(
+        `Delete ${monthLabel}?`,
+        `This will remove ${datesToDelete.length} day card(s) from your planner.`,
+        { tone: 'danger', confirmText: 'Delete month', cancelText: 'Cancel' }
+    );
+    if (!confirmed) return;
 
     datesToDelete.forEach(date => {
         delete dailyData[date];
@@ -1622,9 +2020,17 @@ function removeSpecificTask(date, idx) {
     });
 }
 
-function removeDay(date) { 
-    if(confirm(`Remove entire day: ${date}?`)) {
-        delete dailyData[date]; delete dailyNotes[date]; document.getElementById(`card-${date}`).remove(); save(); calculateStreak(); 
+async function removeDay(date) { 
+    const confirmed = await showAppConfirm(
+        'Remove day?',
+        `Remove entire day: ${date}?`,
+        { tone: 'danger', confirmText: 'Remove', cancelText: 'Cancel' }
+    );
+    if (confirmed) {
+        delete dailyData[date]; delete dailyNotes[date];
+        const card = document.getElementById(`card-${date}`);
+        if (card) card.remove();
+        save(); calculateStreak(); 
     }
 }
 
@@ -1673,12 +2079,17 @@ function removeGoal(type, idx) {
     saved.forEach((g, i) => renderGoal(type, g.text, g.done, i));
 }
 
-function manualArchive() {
+async function manualArchive() {
     const now = new Date(); let targetMonth = now.getMonth(), targetYear = now.getFullYear();
     if (targetMonth === 0) { targetMonth = 12; targetYear -= 1; }
     const monthLabel = new Date(targetYear, targetMonth - 1).toLocaleString('default', { month: 'long', year: 'numeric' }).toUpperCase();
     
-    if (!confirm(`Generate report for ${monthLabel}? (Daily timeline cards will NOT be deleted)`)) return;
+    const confirmed = await showAppConfirm(
+        `Archive ${toTitleCase(monthLabel)}?`,
+        'Generate a monthly report. Your daily timeline cards will NOT be deleted.',
+        { tone: 'info', confirmText: 'Generate', cancelText: 'Cancel' }
+    );
+    if (!confirmed) return;
 
     let totalTasks = 0, completedTasks = 0, daysFound = 0;
     let totalSubtasks = 0, completedSubtasks = 0; 
@@ -1741,12 +2152,17 @@ function manualArchive() {
             advanced: { prioStats, totalTasks, completedTasks, totalSubtasks, completedSubtasks, daysFound, avgTasksPerDay, dailyPercents }
         });
         localStorage.setItem('vibeReports', JSON.stringify(reports)); save(); renderReports(); calculateStreak(); 
-        alert(`${monthLabel} archived successfully!`);
-    } else { alert("No data found for the previous month."); }
+        showAppAlert('Archive Ready', `${toTitleCase(monthLabel)} was archived successfully.`, 'success');
+    } else { showAppAlert('No Data Found', 'No tasks were found for the previous month.', 'info'); }
 }
 
-function removeReport(id) {
-    if(!confirm("Delete this archive?")) return;
+async function removeReport(id) {
+    const confirmed = await showAppConfirm(
+        'Delete archive?',
+        'This monthly report will be permanently removed.',
+        { tone: 'danger', confirmText: 'Delete', cancelText: 'Cancel' }
+    );
+    if (!confirmed) return;
     reports = reports.filter(r => Number(r.id) !== Number(id)); localStorage.setItem('vibeReports', JSON.stringify(reports));
     scheduleSyncToFirebase(); renderReports();
 }
@@ -2568,8 +2984,8 @@ function importBackup(event) {
                 if(Object.prototype.hasOwnProperty.call(data, k)) localStorage.setItem(k, normalizeStoredJSON(data[k], fallback)); 
             });
             hydratePlannerState(); renderApp(true); scheduleSyncToFirebase();
-            alert('Planner data restored.');
-        } catch (err) { alert("Invalid backup file."); }
+            showAppAlert('Backup Restored', 'Your planner data has been restored.', 'success');
+        } catch (err) { showAppAlert('Invalid Backup', 'That file could not be read as a valid backup.', 'error'); }
     }; reader.readAsText(file); event.target.value = '';
 }
 document.addEventListener('keydown', function(event) {
@@ -2583,7 +2999,10 @@ document.addEventListener('keydown', function(event) {
         const todayStr = dateKeyFromLocal(new Date());
         const inp = document.getElementById(`in-${todayStr}`); if (inp) inp.focus();
     }
-    if (event.key === 'Escape') { document.querySelectorAll('.modal-overlay').forEach(m => { if(m.classList.contains('show')) closeModal(m.id); }); }
+    if (event.key === 'Escape') {
+        if (activeDialogResolver) { resolveAppDialog(false); return; }
+        document.querySelectorAll('.modal-overlay').forEach(m => { if(m.classList.contains('show')) closeModal(m.id); });
+    }
 });
 
 function updateInstallButton() {

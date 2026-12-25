@@ -1,15 +1,17 @@
-const CACHE_NAME = 'pro-planner-v20';
+const CACHE_NAME = 'pro-planner-v21';
 const ASSETS = [
   './',
   './index.html',
   './index.html?app=new',
-  './style.css?v=20',
-  './app.js?v=20',
+  './style.css?v=21',
+  './app.js?v=21',
   './manifest.json',
   './icon.png',
   './icon-192.png',
   './icon-512.png'
 ];
+
+const scheduledTimers = new Map();
 
 self.addEventListener('install', (e) => {
   console.log('[Service Worker] Installing New Version:', CACHE_NAME);
@@ -41,6 +43,97 @@ function isFreshAppAsset(request, requestUrl) {
   if (request.mode === 'navigate') return true;
   return /\.(?:html|css|js)$/i.test(requestUrl.pathname) || requestUrl.pathname.endsWith('/');
 }
+
+async function cancelScheduledTag(tag) {
+  if (scheduledTimers.has(tag)) {
+    clearTimeout(scheduledTimers.get(tag));
+    scheduledTimers.delete(tag);
+  }
+  try {
+    const notifications = await self.registration.getNotifications({ tag, includeTriggered: true });
+    notifications.forEach((n) => n.close());
+  } catch (err) {
+    try {
+      const notifications = await self.registration.getNotifications({ tag });
+      notifications.forEach((n) => n.close());
+    } catch (_) {}
+  }
+}
+
+async function scheduleNotification({ tag, triggerAt, title, body }) {
+  await cancelScheduledTag(tag);
+  const delay = triggerAt - Date.now();
+  if (delay < -60000) return;
+
+  const options = {
+    body: body || '',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    tag,
+    renotify: true,
+    requireInteraction: true,
+    vibrate: [280, 120, 280, 120, 420],
+    data: { url: './index.html?app=new', tag }
+  };
+
+  // Use OS-level Notification Triggers API when available (survives closed app).
+  if (delay > 0 && typeof self.TimestampTrigger === 'function') {
+    try {
+      await self.registration.showNotification(title, {
+        ...options,
+        showTrigger: new self.TimestampTrigger(triggerAt)
+      });
+      return;
+    } catch (_) {}
+  }
+
+  // Fallback in-SW timer while the service worker stays alive.
+  const fire = () => {
+    scheduledTimers.delete(tag);
+    self.registration.showNotification(title, options).catch(() => {});
+  };
+  if (delay <= 0) {
+    fire();
+  } else if (delay <= 2147483647) {
+    scheduledTimers.set(tag, setTimeout(fire, delay));
+  }
+}
+
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type === 'SCHEDULE_TIMER' && data.triggerAt) {
+    event.waitUntil(scheduleNotification({
+      tag: data.tag || 'pro-planner-timer',
+      triggerAt: Number(data.triggerAt),
+      title: data.title || 'Timer finished',
+      body: data.body || ''
+    }));
+  } else if (data.type === 'CANCEL_TIMER') {
+    event.waitUntil(cancelScheduledTag(data.tag || 'pro-planner-timer'));
+  } else if (data.type === 'SCHEDULE_REMINDER' && data.id && data.triggerAt) {
+    event.waitUntil(scheduleNotification({
+      tag: `pro-planner-rem-${data.id}`,
+      triggerAt: Number(data.triggerAt),
+      title: data.title || 'Reminder',
+      body: data.body || ''
+    }));
+  } else if (data.type === 'CANCEL_REMINDER' && data.id) {
+    event.waitUntil(cancelScheduledTag(`pro-planner-rem-${data.id}`));
+  }
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './index.html?app=new';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) return client.focus();
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+    })
+  );
+});
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
